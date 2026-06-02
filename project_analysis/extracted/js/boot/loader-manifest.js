@@ -11,7 +11,7 @@
   const manifest = {
     version: "1.9.8",
     clientVersion: "BCBSDC2-1.9.8",
-    cacheVersion: "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27",
+    cacheVersion: "BCBSDC2-1.9.8-pixi-migration-hud-r28",
     css: [
           "css/base.css",
           "css/mobile.css"
@@ -238,7 +238,10 @@
         scripts: [
                   "js/render/dirty-tracker.js",
                   "js/render/offscreen-cache.js",
+                  "js/render/render-backend.js",
                   "js/render/pixi-vfx-layer.js",
+                  "js/render/pixi-stage-manager.js",
+                  "js/render/pixi-assets-bridge.js",
                   "js/render/gpu-shader-layer.js",
                   "js/render/canvas2d-renderer-adapter.js",
                   "js/render/renderer.js",
@@ -257,6 +260,7 @@
                   "js/render/hud/hud-panel.js",
                   "js/render/hud/hud-overlay-canvas.js",
                   "js/render/hud/hud-main.js",
+                  "js/render/hud/hud-pixi.js",
                   "js/render/render-hud.js",
                   "js/render/render-overlays.js",
                   "js/render/render-intro-screen.js",

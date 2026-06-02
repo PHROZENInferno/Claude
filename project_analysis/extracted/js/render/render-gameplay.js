@@ -283,8 +283,19 @@ Renderer.prototype.renderGame = function renderGame(app, now) {
      * UI-/Overlay-Layer.
      */
     this.drawGameOverlay(app);
-    this.drawHud(app);
-    if (typeof this.drawBossHealthHud === "function") this.drawBossHealthHud(app);
+    // 1.9.8 hotfix-r28: try Pixi-HUD first (only active when Pixi backend
+    // is selected AND PixiStageManager is ready). Falls back to Canvas2D
+    // drawHud transparently otherwise.
+    let pixiHandled = false;
+    try {
+      pixiHandled = !!(window.BCBSDCPixiHud?.renderHud?.(app, this.ctx));
+    } catch (_) {
+      pixiHandled = false;
+    }
+    if (!pixiHandled) {
+      this.drawHud(app);
+      if (typeof this.drawBossHealthHud === "function") this.drawBossHealthHud(app);
+    }
     this.drawStartOverlay(app);
   };
 })(window);

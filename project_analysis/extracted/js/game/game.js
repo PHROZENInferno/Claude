@@ -592,6 +592,16 @@ async function startGame() {
     runtime.detectDevice(app);
     window.BCBSDCMobileFullscreen?.sync?.(app, renderer);
     renderer.resize(app);
+    // 1.9.8 hotfix-r28: keep Pixi-Stage in sync with the main canvas.
+    try {
+      if (window.BCBSDCPixiStageManager?.isReady?.()) {
+        window.BCBSDCPixiStageManager.resize(
+          renderer.canvas?.clientWidth || window.innerWidth,
+          renderer.canvas?.clientHeight || window.innerHeight,
+          renderer.dpr || window.devicePixelRatio || 1
+        );
+      }
+    } catch (_) {}
     runtime.syncAdaptiveBackgrounds(app).then(() => {
       if (renderer?.render) renderer.render(app);
     }).catch(() => {});

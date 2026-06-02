@@ -19,15 +19,28 @@
 /* 1.9.8 hotfix-r26: explicit z-index scale.
  * Centralises layer ordering so DOM inputs, VFX, dialogs and the attract overlay
  * cannot stack in conflicting orders.
+ * r28: added --bc-z-stage for the new Pixi-Stage canvas (between VFX and HUD overlay).
  */
 :root {
   --bc-z-game: 0;
   --bc-z-pixi-vfx: 5;
+  --bc-z-stage: 8;
   --bc-z-hud-overlay: 10;
   --bc-z-dom-input: 50;
   --bc-z-dialog-modal: 100;
   --bc-z-attract-overlay: 200;
   --bc-z-toast: 300;
+}
+
+#pixiStageCanvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+  z-index: var(--bc-z-stage, 8);
 }
 
 html, body {

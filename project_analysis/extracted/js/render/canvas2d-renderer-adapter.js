@@ -16,6 +16,20 @@
       const profile = app?.renderProfile || global.BCBSDCRenderProfiles?.apply?.(app);
       renderer.backendProfile = profile || null;
       if (global.BCBSDCVFX) global.BCBSDCVFX.bindCanvas(renderer.ctx, renderer.canvas, profile);
+
+      // 1.9.8 hotfix-r28: lazy-init Pixi Stage Manager when Pixi backend is
+      // active. This runs at most once successfully; subsequent calls noop.
+      try {
+        if (global.BCBSDCRenderBackend?.isPixi?.()
+            && global.BCBSDCPixiStageManager?.isReady?.() === false
+            && global.PIXI?.Application) {
+          global.BCBSDCPixiStageManager.init(renderer.canvas, {
+            width: renderer.canvas?.clientWidth || global.innerWidth,
+            height: renderer.canvas?.clientHeight || global.innerHeight,
+            dpr: renderer.dpr || global.devicePixelRatio || 1
+          });
+        }
+      } catch (_) {}
     }
 
     endFrame(app, renderer) {
