@@ -1,0 +1,6 @@
+# SQL folder keeps migrations/docs only.
+*.tmp
+*.bak
+*.log
+*.dump
+*.sql.gz

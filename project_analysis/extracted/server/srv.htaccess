@@ -1,0 +1,13 @@
+Options -Indexes
+
+<Files "config.local.php">
+    Require all denied
+</Files>
+
+<Files "config.php">
+    Require all denied
+</Files>
+
+<FilesMatch "\.(log|json|sql|bak|old|env)$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.json?v=BCBSDC2-1.9.8-version-hall-profile-return-r25">
+  <title>BCBSDC Device Smokes</title>
+  <style>
+    body{margin:0;min-height:100dvh;background:#020506;color:#eafff7;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(env(safe-area-inset-top,0px) + 18px) calc(env(safe-area-inset-right,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 18px)}
+    main{max-width:860px;margin:0 auto}h1{margin:0 0 4px}.muted{color:#8fb0aa}.row{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button,select{background:#0d1c22;color:#fff;border:1px solid #134047;border-radius:10px;padding:10px 12px;font-weight:800}pre{background:#071114;border:1px solid #134047;border-radius:16px;padding:14px;white-space:pre-wrap;word-break:break-word}.ok{color:#39ff14}.bad{color:#ff6a6a}.warn{color:#ffd166}
+  </style>
+</head>
+<body>
+<main>
+  <h1>BCBSDC Device Smokes</h1>
+  <p class="muted">Diese Seite wird direkt auf iOS Safari, Android Chrome oder Desktop Retina geöffnet und prüft das echte aktuelle Browser-/Device-Verhalten.</p>
+  <div class="row">
+    <select id="target"><option value="auto">Auto</option><option value="ios-safari">iOS Safari</option><option value="android-chrome">Android Chrome</option><option value="desktop-retina">Desktop Retina</option></select>
+    <button id="run">Run Device Smoke</button>
+    <button id="audio">Audio Gesture Test</button>
+  </div>
+  <pre id="out">Ready.</pre>
+</main>
+<script>window.BCBSDC_CODE_VERSION = "BCBSDC2-1.9.8"; window.BCBSDC_CODE_CACHE_VERSION = "BCBSDC2-1.9.8-version-hall-profile-return-r25"; window.BCBSDC_ASSET_VERSION = "assetpack-core-2026-06-01-r25";</script>
+<script src="js/diagnostics/device-smokes.js?v=BCBSDC2-1.9.8-version-hall-profile-return-r25"></script>
+<script>
+(function(){
+  const out = document.getElementById('out');
+  async function run(){
+    const target = document.getElementById('target').value;
+    out.textContent = 'Running…';
+    try { out.textContent = JSON.stringify(await window.BCBSDCDeviceSmokes.run(target), null, 2); }
+    catch (err) { out.textContent = 'FAIL: ' + err.stack; }
+  }
+  document.getElementById('run').addEventListener('click', run);
+  document.getElementById('audio').addEventListener('click', async () => {
+    try { out.textContent = JSON.stringify(await window.BCBSDCDeviceSmokes.audioUnlockManual(), null, 2); }
+    catch (err) { out.textContent = 'FAIL: ' + err.stack; }
+  });
+  run();
+})();
+</script>
+</body>
+</html>

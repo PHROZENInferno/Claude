@@ -1,0 +1,63 @@
+@font-face {
+  font-family: "Broken";
+  src: url("../assets/fonts/broken.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Urban";
+  src: url("../assets/fonts/urban.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sport";
+  src: url("../assets/fonts/sport.woff") format("woff");
+  font-display: swap;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #000;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+
+#pixiVfxCanvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+}

@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+function assert(cond, msg){ if(!cond) throw new Error(msg); }
+const version = read('src/version.js');
+const build = read('js/config/config-build.js');
+const sqlAccounts = read('server/sql_runtime/accounts.php');
+const storage = read('server/storage.php');
+const profileRouter = read('js/input/input-profile-router.js');
+const input = read('js/input/input.js');
+const actions = read('js/input/input-actions.js');
+const mobileFullscreen = read('js/core/mobile-fullscreen.js');
+const changelog = read('docs/CHANGELOG.md');
+assert(version.includes('VERSION: "1.9.8"'), 'version marker must be 1.5.8');
+assert(version.includes('CLIENT_VERSION: "BCBSDC2-1.9.8"'), 'client version must be BCBSDC2-1.9.8');
+assert(build.includes('BUILD_CHANNEL: "admin-terpmatch-scroll-audit"'), 'build channel missing');
+assert(sqlAccounts.includes('bc_sql_account_find_candidates_by_identifier'), 'SQL login candidate resolver missing');
+assert(sqlAccounts.includes('bc_sql_account_find_by_identifier_and_password'), 'SQL password-selected account resolver missing');
+assert(sqlAccounts.includes('LEFT JOIN players p ON p.public_id = a.player_public_id'), 'SQL login must cross-check linked player profile row');
+assert(sqlAccounts.includes('password_verify($password'), 'SQL login must verify password before selecting account');
+assert(storage.includes('bc_account_find_candidates_by_identifier'), 'fallback storage candidate resolver missing');
+assert(storage.includes('bc_account_find_by_identifier_and_password'), 'fallback storage password resolver missing');
+assert(profileRouter.includes('if (dialog.pending) return;') && profileRouter.includes('finally {') && profileRouter.includes('dialog.pending = false;'), 'login button must be debounced while pending');
+assert(input.includes('trustedGesture') && input.includes('shellOnly: !trustedGesture'), 'legacy fullscreen helper must avoid native call without gesture');
+assert(actions.includes('trustedGesture') && actions.includes('shellOnly: !trustedGesture'), 'input action fullscreen helper must avoid native call without gesture');
+assert(mobileFullscreen.includes('navigator?.userActivation') && mobileFullscreen.includes('!trustedGesture') && mobileFullscreen.includes('!hasBrowserActivation'), 'mobile fullscreen must force shell fallback without browser activation');
+assert(changelog.includes('BCBSDCR1.5.4_password-only-bind-login-repair_patch_notes.md'), 'changelog missing 1.5.4 patch note');
+console.log('password-only-bind-login-repair-153-smoke OK');

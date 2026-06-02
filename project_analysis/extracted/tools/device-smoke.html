@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>BCBSDC Device Smoke</title>
+  <style>
+    :root { color-scheme: dark; background:#030506; color:#e9fff8; font-family:system-ui,-apple-system,Segoe UI,sans-serif; }
+    body { margin:0; padding:calc(16px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); min-height:100dvh; background:radial-gradient(circle at 10% -10%,rgba(0,229,255,.18),transparent 28rem),#030506; }
+    main { max-width:1080px; margin:0 auto; }
+    h1 { margin:0; font-size:clamp(26px,4vw,44px); }
+    .targets, .actions { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+    a, button, select { border:1px solid rgba(57,255,20,.55); background:rgba(5,24,18,.94); color:#eafff7; border-radius:12px; padding:10px 13px; font-weight:800; text-decoration:none; }
+    button { cursor:pointer; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .card { border:1px solid rgba(0,229,255,.34); background:rgba(4,13,16,.92); border-radius:16px; padding:12px; }
+    .pass { border-color:rgba(57,255,20,.7); }
+    .warn { border-color:rgba(255,209,102,.75); }
+    .fail { border-color:rgba(255,106,106,.8); }
+    h2 { margin:0 0 8px; font-size:15px; color:#39ff14; }
+    p { margin:4px 0; color:#a8c8bf; }
+    code { color:#fff; }
+    pre { white-space:pre-wrap; overflow:auto; max-height:340px; background:#010203; border:1px solid rgba(255,255,255,.14); border-radius:12px; padding:12px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>BCBSDC Device Smoke</h1>
+  <p>Auf dem echten Zielgerät öffnen. Ziel wählen, automatische Checks prüfen, dann die manuellen Gesture-Checks auslösen.</p>
+  <div class="targets">
+    <a href="device-smoke.html?target=ios-safari">iOS Safari</a>
+    <a href="device-smoke.html?target=android-chrome">Android Chrome</a>
+    <a href="device-smoke.html?target=desktop-retina">Desktop Retina</a>
+    <a href="../runtime-diagnostics.html">Runtime Diagnostics</a>
+    <a href="../index.html">Spiel öffnen</a>
+  </div>
+  <div class="actions">
+    <label>Ziel <select id="targetSelect">
+      <option value="auto">auto</option>
+      <option value="ios-safari">iOS Safari</option>
+      <option value="android-chrome">Android Chrome</option>
+      <option value="desktop-retina">Desktop Retina</option>
+    </select></label>
+    <button id="rerun">Automatische Checks erneut ausführen</button>
+    <button id="gesture">Gesture-Checks: Audio + Pointer + Fullscreen</button>
+    <button id="copy">Report kopieren</button>
+  </div>
+  <div id="results" class="grid" aria-live="polite"></div>
+  <h2>JSON Report</h2>
+  <pre id="report">loading…</pre>
+</main>
+<script src="device-smokes/device-smoke-runner.js?v=BCBSDC2-1.9.8-mobile-help-layout-r8"></script>
+</body>
+</html>
+
+/* Source baseline: 1.4.2 */

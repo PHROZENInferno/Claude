@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+const version = read('src/version.js');
+assert(version.includes('VERSION: "1.9.8"'), 'current VERSION must be 1.9.7');
+assert(version.includes('CLIENT_VERSION: "BCBSDC2-1.9.8"'), 'current CLIENT_VERSION must be BCBSDC2-1.9.8');
+assert(version.includes('SOURCE_VERSION: "1.9.6"'), 'source version must be 1.9.6');
+assert(version.includes('PREVIOUS_VERSION: "1.9.7"'), 'previous version must be 1.9.7');
+const changelog = read('docs/CHANGELOG.md');
+assert(changelog.includes('1.4.5 war der gelieferte Basisstand'), 'changelog must document corrected sequence');
+assert(changelog.includes('BCBSDCR1.4.6_profile-logout-bind-settings_patch_notes.md'), '1.4.6 patch note missing');
+assert(changelog.includes('BCBSDCR1.4.7_arcade-tutorial-button_patch_notes.md'), '1.4.7 patch note missing');
+assert(changelog.includes('BCBSDCR1.4.8_tutorial-focus-freeze_patch_notes.md'), '1.4.8 patch note missing');
+assert(changelog.includes('BCBSDCR1.4.9_password-only-bind_patch_notes.md'), '1.4.9 patch note missing');
+assert(changelog.includes('BCBSDCR1.5.0_mobile-menu-overflow-tutorial-tooltips_patch_notes.md'), '1.5.0 patch note missing');
+assert(changelog.includes('BCBSDCR1.5.1_mobile-profile-entry-fx-detailpages_patch_notes.md'), '1.5.1 patch note missing');
+console.log('version-sequence-196-smoke ok');

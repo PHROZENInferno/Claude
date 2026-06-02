@@ -1,0 +1,6 @@
+/* debug.css
+ * Debug bleibt Canvas-only. Diese Datei ist nur Host-/Selection-Schutz fuer Debug-Builds.
+ */
+body[data-bcbsdc-debug="true"] {
+  user-select: none;
+}

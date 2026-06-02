@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020617">
+  <title>BudCatcher Wartung</title>
+  <style>
+    :root{color-scheme:dark;--bg:#020617;--panel:rgba(7,18,31,.92);--line:rgba(57,255,20,.45);--hot:#39ff14;--cyan:#73f7ff;--text:#eafff7;--muted:#93a4b6;--warn:#ffd166}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -20%,rgba(57,255,20,.18),transparent 42%),linear-gradient(180deg,#020617,#000 78%);color:var(--text);font:800 15px/1.45 Arial,Helvetica,sans-serif;overflow-x:hidden}
+    body{display:grid;place-items:center;padding:24px}main{width:min(760px,100%);border:1px solid var(--line);border-radius:28px;background:var(--panel);box-shadow:0 0 60px rgba(57,255,20,.15),inset 0 0 34px rgba(115,247,255,.045);padding:clamp(22px,4vw,42px);position:relative;overflow:hidden}
+    main:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025),rgba(255,255,255,.025) 1px,transparent 1px,transparent 5px);pointer-events:none;opacity:.5}section{position:relative;z-index:1;text-align:center}.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid rgba(115,247,255,.35);border-radius:999px;background:rgba(0,0,0,.3);color:var(--cyan);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .pulse{width:10px;height:10px;border-radius:999px;background:var(--hot);box-shadow:0 0 18px var(--hot);animation:pulse 1.15s infinite}@keyframes pulse{50%{opacity:.35;transform:scale(.72)}}h1{margin:18px 0 10px;color:#fff;font-size:clamp(30px,7vw,58px);line-height:1;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 0 20px rgba(57,255,20,.25)}p{margin:10px auto;color:var(--muted);max-width:620px;font-weight:700}.lead{color:#d8fff0;font-size:clamp(15px,2.6vw,19px)}.bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);overflow:hidden;margin:24px auto 12px;max-width:520px}.bar>i{display:block;height:100%;width:65%;background:linear-gradient(90deg,#0f8,#39ff14,#73f7ff);box-shadow:0 0 24px rgba(57,255,20,.6);animation:load 2.4s ease-in-out infinite}@keyframes load{0%{margin-left:-70%;width:70%}50%{width:88%}100%{margin-left:105%;width:55%}}
+    .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 18px;border-radius:16px;text-decoration:none;font-weight:1000;letter-spacing:.07em;text-transform:uppercase;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.32);color:#fff;box-shadow:0 0 20px rgba(0,0,0,.28)}.btn.primary{background:linear-gradient(135deg,#1dfc72,#0ea66b);color:#02110a;border-color:rgba(57,255,20,.8);box-shadow:0 0 34px rgba(57,255,20,.24)}.btn.secondary{color:#e8fbff;border-color:rgba(115,247,255,.4)}small{display:block;margin-top:24px;color:#64748b;font-weight:800;letter-spacing:.04em}.note{margin-top:18px;color:var(--warn);font-size:13px}@media(max-width:520px){body{padding:14px}main{border-radius:22px;padding:22px 16px}.actions{flex-direction:column}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <main>
+    <section>
+      <div class="badge"><span class="pulse"></span>Daily Maintenance 02:00–02:30</div>
+      <h1>Systemwartung</h1>
+      <p class="lead">BudCatcher BudStorm – Drop Control wird gerade gesichert, bereinigt und vorbereitet.</p>
+      <div class="bar" aria-hidden="true"><i></i></div>
+      <p>Online-Login, globale Highscores, Hall of Flame und Social-Funktionen können während des Wartungsfensters eingeschränkt sein.</p>
+      <p class="note">Offline spielen ist möglich. Globale Highscores werden während der Wartung nicht gepostet.</p>
+      <div class="actions">
+        <a class="btn primary" href="index1.html?offline=1&amp;maintenance=1">Offline Game Mode starten</a>
+        <a class="btn secondary" href="offline.html">Offline-Hinweis öffnen</a>
+      </div>
+      <small>Automatisches Ende nach ca. 30 Minuten. Bitte danach normal neu laden.</small>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+# Environment Configuration
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Node.js / Build Tools
+node_modules/
+npm-debug.log
+yarn-error.log
+dist/
+build/
+*.bundle.js
+*.map
+
+# PHP Dependencies
+vendor/
+composer.lock
+
+# Server Data & Logs
+server/data/
+server/data/*.json
+server/logs/
+*.log
+
+# Archive Files (Remove from repo)
+*.rar
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+.nvmrc
+
+# OS Files
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Backup Files
+*.bak
+*.backup
+*~
+
+# Temporary Files
+tmp/
+temp/
+cache/
+.cache/
+
+# IDE Settings
+.editorconfig
+
+# Testing
+coverage/
+.nyc_output/
+
+# Minified/Bundled Assets (Generated, not source)
+js/bundle/
+js/*.min.js
+css/*.min.css
+
+# Development-only
+debug-output/
+local-config/
+
+# Git
+.git/
+.gitattributes
+
+# Local environment secrets
+.env
+.env.*
+!.env.example

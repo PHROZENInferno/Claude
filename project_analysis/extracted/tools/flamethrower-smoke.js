@@ -1,0 +1,15 @@
+const assert = require('assert');
+const path = require('path');
+const { read, concat, renderFiles, gfxFiles } = require('./refactor-paths');
+const root = path.join(__dirname, '..');
+const combat = read(root, 'js/systems/combat-system.js');
+const gfx = concat(root, gfxFiles);
+const renderer = concat(root, renderFiles);
+assert(/6:\s*\{[^}]*Flame Ball Purger[^}]*kind:\s*"fire"[^}]*projectileMode:\s*"flameballs"[^}]*burnImpact:\s*true/s.test(combat), 'weapon level 6 must be projectile flameballs with burn impact');
+assert(!/6:\s*\{[^}]*kind:\s*"flamethrower"/s.test(combat), 'weapon level 6 must not use fixed flamethrower column kind');
+assert(/Fixed flamethrower column disabled|No fixed L6 flame column/s.test(combat), 'combat update must explicitly disable fixed flame column path');
+assert(/Fixed flame-column fallback retired/s.test(gfx), 'projectile renderer must draw flame weapons as projectiles');
+assert(/trail === "flame"/s.test(gfx), 'BudGfx projectile trail must render flame branch');
+assert(/fitMode:\s*"menu-contain"/s.test(renderer), 'menu backgrounds must use contain scaling');
+assert(/drawAssetBg = function drawAssetBg\(asset, options = \{\}\)/s.test(renderer), 'drawAssetBg must support fit options');
+console.log('flameball/menu-smoke ok');

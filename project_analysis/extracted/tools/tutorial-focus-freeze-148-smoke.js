@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+const version = read('src/version.js');
+const manifest = read('js/boot/loader-manifest.js');
+const focus = read('js/game/tutorial-focus.js');
+const loop = read('js/game/game-loop.js');
+const render = read('js/render/render-gameplay.js');
+const changelog = read('docs/CHANGELOG.md');
+assert(version.includes('VERSION: "1.9.8"'), 'active version must be 1.9.7 or newer release carrying tutorial focus');
+assert(version.includes('CLIENT_VERSION: "BCBSDC2-1.9.8"'), 'active client version must be BCBSDC2-1.9.8');
+assert(manifest.includes('"js/game/tutorial-focus.js"') && manifest.indexOf('"js/game/tutorial-focus.js"') < manifest.indexOf('"js/game/game-loop.js"'), 'tutorial focus must load before game loop');
+assert(focus.includes('BCBSDCTutorialFocus') && focus.includes('drawOverlay') && focus.includes('dismiss'), 'tutorial focus public API missing');
+assert(focus.includes('GREEN BUD') && focus.includes('SPINNENMILBE') && focus.includes('KLICKEN / TIPPEN / TASTE DRÜCKEN: WEITER'), 'tutorial explanations/CTA missing');
+assert(loop.includes('BCBSDCTutorialFocus?.update?.(app, dt, playRect) === true'), 'game loop must freeze gameplay during tutorial focus');
+assert(loop.includes('BCBSDCTutorialFocus?.scan?.(app, playRect)'), 'game loop must scan newly spawned tutorial entities');
+assert(render.includes('BCBSDCTutorialFocus?.drawOverlay?.(ctx, app, canvasW, canvasH)'), 'render pipeline must draw tutorial focus overlay');
+assert(changelog.includes('BCBSDCR1.4.8_tutorial-focus-freeze_patch_notes.md'), 'changelog must list 1.4.8 patch notes');
+console.log('tutorial-focus-freeze-148-smoke ok');

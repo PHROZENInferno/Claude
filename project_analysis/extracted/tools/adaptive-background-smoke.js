@@ -1,0 +1,15 @@
+const assert = require('assert');
+const path = require('path');
+const { read, concat, renderFiles } = require('./refactor-paths');
+const root = path.join(__dirname, '..');
+const assets = read(root, 'js/data/assets.js');
+const content = read(root, 'js/data/content.js');
+const game = read(root, 'js/game/game.js');
+const renderer = concat(root, renderFiles);
+assert(assets.includes('makeBgCandidates'), 'assets must expose adaptive background candidates');
+assert(content.includes('window.Content.text'), 'content must expose text/microcopy catalog');
+assert(game.includes('syncAdaptiveBackgrounds'), 'game must sync adaptive backgrounds');
+assert(renderer.includes('drawAssetBg(app.assets?.introBg, { fitMode: "contain" })'), 'intro background must render in contain mode');
+assert(renderer.includes('pickTitleBackground = function pickTitleBackground(app) {\n    return app.assets.menuBg;\n  }'), 'title background must resolve to menuBg');
+assert(renderer.includes('pickSubmenuBackground = function pickSubmenuBackground(app) {\n    return app.assets.menuBg;\n  }'), 'submenu background must resolve to menuBg');
+console.log('adaptive-background-smoke ok');
