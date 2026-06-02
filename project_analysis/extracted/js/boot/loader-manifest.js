@@ -11,7 +11,7 @@
   const manifest = {
     version: "1.9.8",
     clientVersion: "BCBSDC2-1.9.8",
-    cacheVersion: "BCBSDC2-1.9.8-version-hall-profile-return-r25",
+    cacheVersion: "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r26",
     css: [
           "css/base.css",
           "css/mobile.css"
@@ -39,10 +39,6 @@
         scripts: [
                   "js/config/config-build.js",
                   "js/config/config_strings_de.js",
-                  "js/config/config_strings_en.js",
-                  "js/config/config_strings_pt.js",
-                  "js/config/config_strings_zh.js",
-                  "js/config/config_strings_nl.js",
                   "js/config/config_language.js",
                   "js/config/config-assets.js",
                   "js/config/config-renderer.js",

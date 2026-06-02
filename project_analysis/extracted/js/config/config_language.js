@@ -29,6 +29,65 @@
     return global.BCBSDC_LANGUAGE_PACKS || {};
   }
 
+  // 1.9.8 hotfix-r26: Lazy-Load fuer Sprachpakete.
+  // Nur das Default-Pack (de) wird mit dem Boot mitgeladen. Andere Sprachen
+  // werden erst auf Anforderung ueber loadPack(code) ueber ein <script>-Tag
+  // nachgereicht. Damit spart der initiale Boot ~600 KB Strings pro Sprache.
+  const LAZY_LOAD_INFLIGHT = Object.create(null);
+  const LAZY_LOAD_FAILED = Object.create(null);
+
+  function languagePackUrl(code) {
+    const root = "js/config/config_strings_" + encodeURIComponent(String(code || "")) + ".js";
+    const version = global.BCBSDC_CODE_CACHE_VERSION || global.BCBSDC_CODE_VERSION || global.BCBSDC_CLIENT_VERSION || global.BCBSDC_ASSET_VERSION || "BCBSDC2";
+    return root + (root.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(String(version));
+  }
+
+  function loadPack(code) {
+    const target = normalize(code);
+    if (target === FALLBACK) return Promise.resolve(true);
+    if (packs()[target]) return Promise.resolve(true);
+    if (LAZY_LOAD_FAILED[target]) return Promise.resolve(false);
+    if (LAZY_LOAD_INFLIGHT[target]) return LAZY_LOAD_INFLIGHT[target];
+
+    LAZY_LOAD_INFLIGHT[target] = new Promise((resolve) => {
+      try {
+        const script = global.document?.createElement?.("script");
+        if (!script || !global.document?.head) {
+          delete LAZY_LOAD_INFLIGHT[target];
+          LAZY_LOAD_FAILED[target] = true;
+          resolve(false);
+          return;
+        }
+        script.src = languagePackUrl(target);
+        script.async = true;
+        script.defer = false;
+        script.onload = function onLoadLanguagePack() {
+          delete LAZY_LOAD_INFLIGHT[target];
+          if (!packs()[target]) {
+            LAZY_LOAD_FAILED[target] = true;
+            resolve(false);
+            return;
+          }
+          clearTranslationCaches();
+          resolve(true);
+        };
+        script.onerror = function onErrorLanguagePack() {
+          delete LAZY_LOAD_INFLIGHT[target];
+          LAZY_LOAD_FAILED[target] = true;
+          try { global.BCBSDCConsole?.warn?.("[Language] Failed to load pack", target); } catch (_) {}
+          resolve(false);
+        };
+        global.document.head.appendChild(script);
+      } catch (_) {
+        delete LAZY_LOAD_INFLIGHT[target];
+        LAZY_LOAD_FAILED[target] = true;
+        resolve(false);
+      }
+    });
+
+    return LAZY_LOAD_INFLIGHT[target];
+  }
+
   function descriptorFor(code) {
     return planned.find((item) => item.code === code) || planned[0];
   }
@@ -431,7 +490,30 @@
 
   function setLanguage(code, options = {}) {
     const next = normalize(code);
-    selected = packs()[next] ? next : FALLBACK;
+    const packAvailable = !!packs()[next];
+    selected = (packAvailable || next === FALLBACK) ? next : FALLBACK;
+
+    // 1.9.8 hotfix-r26: Wenn das Sprachpaket noch nicht geladen ist, async
+    // laden und beim Empfang die Labels erneut aktualisieren. Bis dahin bleibt
+    // FALLBACK aktiv, der Rest des Flows laeuft unveraendert.
+    if (next !== FALLBACK && !packAvailable && next !== selected) {
+      // Lazy-Load und beim Erfolg nochmal setLanguage rufen (ohne Reload).
+      loadPack(next).then((ok) => {
+        if (!ok) return;
+        // Re-apply once the pack is in memory.
+        selected = next;
+        clearTranslationCaches();
+        persistLanguage(selected);
+        global.BCBSDC_LANGUAGE_CODE = selected;
+        global.BCBSDC_SELECTED_LANGUAGE = selected;
+        if (global.CONFIG) global.CONFIG.LANGUAGE_CODE = selected;
+        applyDocumentLanguage(selected);
+        refreshRuntimeLabels();
+        try { global.dispatchEvent?.(new CustomEvent("bcbsdc:language-change", { detail: { code: selected, descriptor: currentDescriptor(), lazyLoaded: true } })); } catch (_) {}
+        if (options?.relayout !== false) requestRuntimeRelayout();
+      });
+    }
+
     clearTranslationCaches();
     persistLanguage(selected);
 
@@ -452,6 +534,14 @@
   }
 
   function availableLanguages() {
+    // 1.9.8 hotfix-r26: Mit Lazy-Loading werden nur das Default-Pack und
+    // bereits angeforderte Pakete geladen. Damit der Sprach-Selector
+    // trotzdem alle geplanten Sprachen zeigt, behandeln wir "available:true"
+    // als ausreichend; der eigentliche Pack-Load passiert in setLanguage().
+    return planned.filter((item) => item.available !== false);
+  }
+
+  function listLoadedLanguages() {
     return planned.filter((item) => item.available !== false && !!packs()[item.code]);
   }
 
@@ -494,6 +584,8 @@
     setLanguage,
     cycleLanguage,
     availableLanguages,
+    listLoadedLanguages,
+    loadPack,
     refreshRuntimeLabels,
     requestIntroReload,
     buildIntroReloadUrl,

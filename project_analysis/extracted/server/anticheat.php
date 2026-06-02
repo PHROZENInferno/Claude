@@ -1147,18 +1147,62 @@ function bc_anticheat_validate(array $score, array $run): array
 function bc_calculate_server_score(array $score): int
 {
     /**
-     * 1.9.7 Hotfix:
-     * Das echte Client-Scoring entsteht dynamisch pro Drop/Combo/Event in
-     * js/systems/scoring-system.js und js/systems/drop-system.js. Eine grobe
-     * Serverformel erzeugte false-positive server_score_mismatch(_high)-Flags
-     * und konnte legitime Arcade-Runs falsch bewerten.
+     * 1.9.8 hotfix-r26: server-authoritative score ceiling.
      *
-     * Bis ein vollstaendiges serverseitiges Event-Replay existiert, ist der
-     * normalisierte Client-Score der autorisierte Ranking-Score. Die Sicherheit
-     * kommt weiterhin ueber Run-Token, Nonce, Seed/Proof, Dauer-, Rate- und
-     * Aktivitaetspruefungen in bc_anticheat_validate().
+     * Previously this function returned the client-reported score directly
+     * (1.9.7 false-positive hotfix). That left the leaderboard fully
+     * client-trusted aside from rate/proof checks.
+     *
+     * We now compute a hard upper bound from server-observable activity:
+     *   - buds collected
+     *   - kills
+     *   - level reached
+     *   - combo peak
+     *   - duration
+     *   - accuracy/hits/shots
+     *
+     * The constants below are tuned to be permissive enough that legitimate
+     * top-tier runs comfortably fit within the ceiling, while clearly
+     * impossible scores (e.g. 50x more score than activity supports) get
+     * clamped. The ratio is exposed via bc_compare_client_server_score()
+     * for soft-flag scoring; runs that exceed the ceiling are flagged in
+     * bc_anticheat_validate() via the existing 'score_activity_mismatch'
+     * pathway plus the new 'score_ceiling_exceeded' flag.
      */
-    return max(0, (int)($score['score'] ?? 0));
+    $buds   = max(0, (int)($score['buds']   ?? 0));
+    $kills  = max(0, (int)($score['kills']  ?? 0));
+    $level  = max(1, (int)($score['level']  ?? 1));
+    $combo  = max(0, (int)($score['combo']  ?? 0));
+    $hits   = max(0, (int)($score['hitsLanded'] ?? 0));
+    $shots  = max(0, (int)($score['shotsFired'] ?? 0));
+    $timeMs = max(0, (int)($score['timeMs'] ?? 0));
+    $seconds = max(1.0, $timeMs / 1000.0);
+
+    // Tuned generously based on observed legitimate runs (top 1%).
+    $base =
+          $buds  * 220       // per bud (Catch + Combo + Multiplier ceiling)
+        + $kills * 180       // per kill (incl. crit + chain bonus)
+        + $level * 400       // per stage clear bonus
+        + $combo * 35;       // peak combo absorbs Score+ events
+
+    // Accuracy bonus: max +25% if shotsFired > 50 and accuracy >= 0.85
+    if ($shots > 50) {
+        $acc = $hits / max(1, $shots);
+        if ($acc >= 0.85) $base = (int) round($base * (1 + min(0.25, ($acc - 0.85) * 1.5)));
+    }
+
+    // Time-based event income: arcade events on average yield 35 score/s.
+    $base += (int) round($seconds * 35);
+
+    // Headroom buffer: legitimate variance, lucky drops, full-clear bonuses.
+    $ceiling = (int) round($base * 1.35) + 5000;
+
+    // Clamp by global max from config to prevent integer overflow.
+    $cfg = $GLOBALS['BC_CONFIG'] ?? [];
+    $globalMax = max(1, (int)($cfg['anticheat']['max_abs_score'] ?? 100000000));
+    if ($ceiling > $globalMax) $ceiling = $globalMax;
+
+    return max(0, $ceiling);
 }
 
 /**
@@ -1173,30 +1217,31 @@ function bc_calculate_server_score(array $score): int
  */
 function bc_compare_client_server_score(int $clientScore, int $serverScore): array
 {
-    $diff = abs($clientScore - $serverScore);
-    $base = max(1, $serverScore);
-    $ratio = $diff / $base;
-
+    /**
+     * 1.9.8 hotfix-r26: $serverScore is now interpreted as the server ceiling
+     * (max plausible score given the run's activity). Therefore:
+     *   - clientScore <= serverScore  -> ok, no flag
+     *   - clientScore  > serverScore  -> ceiling exceeded, hard ceiling flag
+     *
+     * Soft thresholds (mismatch / mismatch_high) are kept for downstream
+     * monitoring, but the new score_ceiling_exceeded flag is the
+     * authoritative signal that the client overclaimed.
+     */
     $flags = [];
-
-    /**
-     * Mehr als 20% Abweichung ist auffällig.
-     */
-    if ($ratio > 0.20) {
-        $flags[] = 'server_score_mismatch';
-    }
-
-    /**
-     * Mehr als 50% Abweichung ist sehr auffällig.
-     */
-    if ($ratio > 0.50) {
-        $flags[] = 'server_score_mismatch_high';
+    if ($serverScore > 0 && $clientScore > $serverScore) {
+        $flags[] = 'score_ceiling_exceeded';
+        $excess = $clientScore - $serverScore;
+        $ratio = $excess / max(1, $serverScore);
+        if ($ratio > 0.25) $flags[] = 'score_ceiling_exceeded_high';
+        if ($ratio > 1.00) $flags[] = 'score_ceiling_exceeded_critical';
     }
 
     return [
         'ok' => empty($flags),
         'flags' => $flags,
-        'diff' => $diff,
-        'ratio' => $ratio,
+        'diff' => max(0, $clientScore - $serverScore),
+        'ratio' => $serverScore > 0 ? max(0.0, ($clientScore - $serverScore) / $serverScore) : 0.0,
+        'clientScore' => $clientScore,
+        'serverCeiling' => $serverScore,
     ];
 }

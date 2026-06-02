@@ -673,13 +673,32 @@ function bc_sql_submit_highscore(array $payload): array
         );
     }
 
-    $serverScore = bc_calculate_server_score($score);
-    $scoreCompare = bc_compare_client_server_score((int)$score['score'], $serverScore);
-    // Score-Vergleich ist bewusst Audit-only. Nur echte Anti-Cheat-Flags
-    // bestimmen anticheat_status/flags_json und damit die Wertung.
-    $securityFlags = array_values(array_unique($check['flags'] ?? []));
+    // 1.9.8 hotfix-r26: server ceiling + min-clamp; same logic as api.php
+    $serverCeiling = bc_calculate_server_score($score);
+    $clientScoreRaw = max(0, (int)$score['score']);
+    $serverScore = min($clientScoreRaw, $serverCeiling);
+    $scoreCompare = bc_compare_client_server_score($clientScoreRaw, $serverCeiling);
+    // Security flags now include score_ceiling_exceeded variants.
+    $securityFlags = array_values(array_unique(array_merge(
+        $check['flags'] ?? [],
+        $scoreCompare['flags'] ?? []
+    )));
     $scoreAuditFlags = array_values(array_unique($scoreCompare['flags'] ?? []));
     $risk = (int)($check['risk'] ?? 0);
+
+    if (in_array('score_ceiling_exceeded_critical', $securityFlags, true)) {
+        bc_log_security('sql_score_ceiling_critical_reject', [
+            'runId' => $score['runId'],
+            'clientScore' => $clientScoreRaw,
+            'serverCeiling' => $serverCeiling,
+        ]);
+        return bc_highscore_soft_reject_payload(
+            'Score exceeds server ceiling and was not published globally.',
+            'score_ceiling_exceeded_critical',
+            ['rejected' => true, 'flags' => $securityFlags, 'serverCeiling' => $serverCeiling, 'clientScore' => $clientScoreRaw]
+        );
+    }
+
     if ($risk > 0) {
         bc_log_security('sql_anticheat_flagged_not_published', ['runId' => $score['runId'], 'risk' => $risk, 'flags' => $securityFlags]);
         return bc_highscore_soft_reject_payload(

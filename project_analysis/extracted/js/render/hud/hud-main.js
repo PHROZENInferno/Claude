@@ -74,16 +74,18 @@ Renderer.prototype.drawHud = function drawHud(app) {
       ? {
           // Mobile HUD fix 1.3.84: previous boxes reused old tiny overlay text fields, which caused self-overlap.
           // Use dedicated larger panel rectangles instead.
-          buds:        { rx: 0.018, ry: 0.018, rw: 0.235, rh: 0.042 },
-          kills:       { rx: 0.265, ry: 0.018, rw: 0.235, rh: 0.042 },
-          level:       { rx: 0.512, ry: 0.018, rw: 0.145, rh: 0.042 },
-          time:        { rx: 0.669, ry: 0.018, rw: 0.313, rh: 0.042 },
-          lives:       { rx: 0.018, ry: 0.070, rw: 0.150, rh: 0.040 },
-          shieldLevel: { rx: 0.180, ry: 0.070, rw: 0.150, rh: 0.040 },
-          weapon:      { rx: 0.342, ry: 0.070, rw: 0.200, rh: 0.040 },
-          droneLevel:  { rx: 0.554, ry: 0.070, rw: 0.180, rh: 0.044 },
-          combo:       { rx: 0.746, ry: 0.070, rw: 0.150, rh: 0.044 },
-          special:     { rx: 0.018, ry: 0.122, rw: 0.500, rh: 0.036 },
+          // 1.9.8 hotfix-r26: widen gaps from 0.012 -> 0.020 to prevent stroke/glow overflow
+          // collisions between adjacent boxes on narrow mobile viewports (<= 360px).
+          buds:        { rx: 0.018, ry: 0.018, rw: 0.225, rh: 0.042 },
+          kills:       { rx: 0.265, ry: 0.018, rw: 0.225, rh: 0.042 },
+          level:       { rx: 0.512, ry: 0.018, rw: 0.135, rh: 0.042 },
+          time:        { rx: 0.665, ry: 0.018, rw: 0.317, rh: 0.042 },
+          lives:       { rx: 0.018, ry: 0.070, rw: 0.142, rh: 0.040 },
+          shieldLevel: { rx: 0.182, ry: 0.070, rw: 0.142, rh: 0.040 },
+          weapon:      { rx: 0.344, ry: 0.070, rw: 0.190, rh: 0.040 },
+          droneLevel:  { rx: 0.554, ry: 0.070, rw: 0.170, rh: 0.044 },
+          combo:       { rx: 0.744, ry: 0.070, rw: 0.138, rh: 0.044 },
+          special:     { rx: 0.018, ry: 0.122, rw: 0.490, rh: 0.036 },
           revision:    { rx: 0.772, ry: 0.122, rw: 0.210, rh: 0.036 },
           weaponTimer: { rx: 0.018, ry: 0.063, rw: 0.964, rh: 0.006 },
           droneLed1:   { rx: 0.555, ry: 0.125, rw: 0.018, rh: 0.025 },
@@ -706,7 +708,9 @@ Renderer.prototype.drawHud = function drawHud(app) {
     const barW = Math.min(Math.max(260, r.w * (mobileHud ? 0.78 : 0.48)), mobileHud ? r.w * 0.86 : 560);
     const barH = Math.max(12, Math.min(22, r.h * (mobileHud ? 0.020 : 0.018)));
     const x = r.x + r.w * 0.5 - barW * 0.5;
-    const y = Math.max(r.y + r.h * (mobileHud ? 0.155 : 0.118), playTop ? playTop + Math.max(4, r.h * 0.010) : 0);
+    // 1.9.8 hotfix-r26: Boss-HP-Bar y-offset increased so it no longer overlaps
+    // HUD row-2 (drone/combo) which sits at ry=0.084..0.136 on desktop.
+    const y = Math.max(r.y + r.h * (mobileHud ? 0.165 : 0.155), playTop ? playTop + Math.max(4, r.h * 0.010) : 0);
     const label = String(boss.label || boss.bossKey || "BOSS").toUpperCase();
 
     app.ui = app.ui || {};

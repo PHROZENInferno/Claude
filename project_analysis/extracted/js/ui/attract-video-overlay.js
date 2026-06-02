@@ -34,7 +34,11 @@
     shell.style.cssText = [
       "position:fixed",
       "inset:0",
-      "z-index:2147481000",
+      // 1.9.8 hotfix-r26: use central z-index scale (200) instead of MAX_INT.
+      // The previous 2147481000 covered every DOM layer including focused
+      // text inputs, freezing the on-screen keyboard on iOS when Attract
+      // mode triggered during profile creation.
+      "z-index:var(--bc-z-attract-overlay, 200)",
       "display:none",
       "align-items:center",
       "justify-content:center",

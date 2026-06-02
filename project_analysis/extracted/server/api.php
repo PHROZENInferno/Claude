@@ -1274,28 +1274,51 @@ if ($path === '/api/profiles/sync' || $path === '/profiles/sync') {
         }
 
         /**
-         * Server-Score berechnen.
-         * Wichtig:
-         * Der Client-Score wird NICHT mehr direkt fürs Ranking verwendet.
+         * Server-Score-Obergrenze berechnen.
+         * 1.9.8 hotfix-r26: bc_calculate_server_score() liefert jetzt
+         * eine harte Obergrenze (max plausibler Score gegeben Activity).
+         * Der Ranking-Score ist min(Client, Ceiling), sodass legitime
+         * Top-Runs unveraendert bleiben, aber Overclaims hart gekappt
+         * werden, bevor sie auf das Leaderboard gelangen.
          */
-        $serverScore = bc_calculate_server_score($score);
+        $serverCeiling = bc_calculate_server_score($score);
+        $clientScoreRaw = max(0, (int)$score['score']);
+        $serverScore = min($clientScoreRaw, $serverCeiling);
 
         /**
-         * Client-Score gegen Server-Score vergleichen.
-         * Auffälligkeiten werden gespeichert, aber nicht zwingend abgelehnt.
+         * Client-Score gegen Server-Ceiling vergleichen.
+         * Bei Ueberschreitung werden 'score_ceiling_exceeded(_high|_critical)'
+         * Flags in die Security-Audit-Liste aufgenommen.
          */
         $scoreCompare = bc_compare_client_server_score(
-            (int) $score['score'],
-            $serverScore
+            $clientScoreRaw,
+            $serverCeiling
         );
 
         /**
-         * Score-Vergleich bleibt Audit-only. Er darf legitime Arcade-Scores
-         * nicht als Anti-Cheat-Flag entwerten, solange die echte Client-
-         * Scoring-Formel dynamisch aus Drops, Combo und Events entsteht.
+         * Score-Ceiling-Flags fliessen jetzt in die Security-Flags ein.
+         * 'score_ceiling_exceeded_critical' (Client > 2x Ceiling) wird als
+         * Hard-Reject behandelt, niedrigere Flags bleiben Soft-Audit-Signale.
          */
-        $securityFlags = array_values(array_unique($check['flags'] ?? []));
+        $securityFlags = array_values(array_unique(array_merge(
+            $check['flags'] ?? [],
+            $scoreCompare['flags'] ?? []
+        )));
         $scoreAuditFlags = array_values(array_unique($scoreCompare['flags'] ?? []));
+
+        if (in_array('score_ceiling_exceeded_critical', $securityFlags, true)) {
+            bc_log_security('score_ceiling_critical_reject', [
+                'playerIdHash' => $score['playerId'] !== '' ? hash('sha256', $score['playerId']) : '',
+                'mode' => $score['mode'],
+                'clientScore' => $clientScoreRaw,
+                'serverCeiling' => $serverCeiling,
+            ]);
+            bc_response(bc_highscore_soft_reject_payload(
+                'Score exceeds server ceiling and was not published globally.',
+                'score_ceiling_exceeded_critical',
+                ['rejected' => true, 'flags' => $securityFlags, 'serverCeiling' => $serverCeiling, 'clientScore' => $clientScoreRaw]
+            ));
+        }
 
         /**
          * Finaler Highscore-Eintrag.

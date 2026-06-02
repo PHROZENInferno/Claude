@@ -145,6 +145,17 @@
             app.ui.profileBack = { x: d.x + dialogPadX, y: dialogButtonY, w: dialogFullW, h: dialogButtonH };
             app.ui.profileNew = { x: d.x + dialogPadX, y: dialogButtonY - dialogButtonH - dialogButtonGap, w: dialogFullW, h: dialogButtonH };
             app.ui.profileLogin = { x: d.x + dialogPadX, y: dialogButtonY - (dialogButtonH + dialogButtonGap) * 2, w: dialogFullW, h: dialogButtonH };
+            // 1.9.8 hotfix-r26: hard floor for stacked profile buttons so login
+            // cannot collide with the dialog header on very small viewports
+            // (e.g. 320x568 with all three buttons + account form visible).
+            const stackedMinY = d.y + Math.round(d.h * 0.18);
+            if (app.ui.profileLogin.y < stackedMinY) app.ui.profileLogin.y = stackedMinY;
+            if (app.ui.profileNew.y < stackedMinY + dialogButtonH + dialogButtonGap) {
+              app.ui.profileNew.y = stackedMinY + dialogButtonH + dialogButtonGap;
+            }
+            if (app.ui.profileBack.y < stackedMinY + (dialogButtonH + dialogButtonGap) * 2) {
+              app.ui.profileBack.y = stackedMinY + (dialogButtonH + dialogButtonGap) * 2;
+            }
           } else {
             app.ui.profileBack = { x: d.x + dialogPadX, y: dialogButtonY, w: dialogHalfW, h: dialogButtonH };
             app.ui.profileNew = { x: d.x + dialogPadX + dialogHalfW + dialogButtonGap, y: dialogButtonY, w: dialogHalfW, h: dialogButtonH };

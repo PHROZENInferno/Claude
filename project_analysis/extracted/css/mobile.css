@@ -43,7 +43,7 @@ html, body {
   font-weight: 700;
   text-align: left;
   vertical-align: middle;
-  z-index: 50;
+  z-index: var(--bc-z-dom-input, 50);
   pointer-events: auto;
   touch-action: manipulation;
   user-select: text;
