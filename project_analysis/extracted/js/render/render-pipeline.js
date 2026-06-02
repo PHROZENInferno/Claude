@@ -14,6 +14,15 @@ Renderer.prototype.render = function render(app, now) {
 
     const ctx = this.ctx;
     const time = now ?? performance.now();
+    // 1.9.8 hotfix-r27: begin a new dirty-frame. Active gameplay scenes mark
+    // the full viewport (everything moves). Static UI scenes can call
+    // window.BCBSDCDirtyTracker.mark(x,y,w,h) for partial updates and skip
+    // full clears when the dirty list is empty.
+    if (window.BCBSDCDirtyTracker) {
+      window.BCBSDCDirtyTracker.beginFrame(String(app?.scene || "unknown"));
+      const isActiveGameplay = app?.scene === Scenes.GAME && app?.gameplayStarted === true && app?.run?.active && !app?.run?.paused;
+      if (isActiveGameplay) window.BCBSDCDirtyTracker.markFullViewport();
+    }
     window.BCBSDCRenderProfiler?.beginFrame?.(app, ctx);
     this.backend?.beginFrame?.(app, this);
     window.BCBSDCInputCore?.syncAccountDomInputs?.(app, this);
@@ -200,5 +209,7 @@ Renderer.prototype.render = function render(app, now) {
     }
     this.backend?.endFrame?.(app, this);
     window.BCBSDCRenderProfiler?.endFrame?.(app, ctx);
+    // 1.9.8 hotfix-r27: dirty-frame end.
+    window.BCBSDCDirtyTracker?.endFrame?.();
   };
 })(window);

@@ -64,9 +64,9 @@ Service Worker Asset Cache  bcbsdc-assets-assetpack-core-2026-06-01-r24
 - 1.9.8:12: Level-Transition-MP4s wie `level2.mp4` laufen jetzt bis zum natuerlichen Videoende; der alte 12s-Watchdog ist nur noch Fallback. Beim Episodewechsel wird die Spawner-Progression episode-local zurueckgesetzt und alte Stage-Budgets/Events werden nicht mehr uebernommen.
 - 1.9.8:11: Raspberry-Pi-/Low-Power-Performance-Profil ergänzt. Linux-ARM-/SBC-Desktops landen nicht mehr automatisch in `desktopHigh`, sondern in `desktopPi` mit Canvas2D, DPR-Cap, kleineren Offscreen-Buffern, deaktivierten Shader-/Pixi-/Shadow-/Filter-FX, härteren VFX-Budgets, räumlicher Projektil/Gegner-Kollisionssuche, in-place Gameplay-Array-Kompaktierung und reduzierter Preload-Decode-Concurrency.
 
-- 1.9.8:10: Menü-Idle-/Attract-Loop erweitert. `actionplay.mp4` und `tutorialplay.mp4` werden jetzt vollständig bis zum natürlichen Videoende abgespielt; die bisherigen 28s-/4er-Segmentwerte bleiben nur als Metadaten/Fallback erhalten. Nach dem Live-Hall-of-Flame-Sweep folgt ein Ad-Sweep durch `assets/img/ads/ad1.png` bis `assets/img/ads/ad6.png` mit Überblendung und 30 Sekunden Menüpause vor dem nächsten Loop.
+- 1.9.8:10: Menü-Idle-/Attract-Loop erweitert. `actionplay.mp4` und `tutorialplay.mp4` werden jetzt vollständig bis zum natürlichen Videoende abgespielt; die bisherigen 28s-/4er-Segmentwerte bleiben nur als Metadaten/Fallback erhalten. Nach dem Live-Hall-of-Flame-Sweep folgt ein Ad-Sweep durch `assets/img/ads/ad_01.png` bis `assets/img/ads/ad_06.png` mit Überblendung und 30 Sekunden Menüpause vor dem nächsten Loop.
 
-- 1.9.8:9: Attract Mode / Idle Demo Loop ergänzt. Nach 120–180 Sekunden ohne Input im Menü startet automatisch Intro-Video, `assets/vid/actionplay.mp4`, `assets/vid/tutorialplay.mp4`, ein live gerenderter Hall-of-Flame-Sweep durch Leaderboards und Rekordtafeln sowie anschließend 30 Sekunden Menüpause. Jeder Pointer-/Touch-/Keyboard-/Wheel-Input beendet die Vorschau sofort. MP4-Range-Requests umgehen den Service-Worker-Cache, damit Video-Streaming auf Mobile nicht blockiert. Zusätzlich: neues Drop-Item **NERO TerpBooster** (`assets/img/items/nero-item.png`) triggert beim Einsammeln einen Giant-Bud-Drop-Burst.
+- 1.9.8:9: Attract Mode / Idle Demo Loop ergänzt. Nach 120–180 Sekunden ohne Input im Menü startet automatisch Intro-Video, `assets/vid/vid_action-play.mp4`, `assets/vid/vid_tutorial-play.mp4`, ein live gerenderter Hall-of-Flame-Sweep durch Leaderboards und Rekordtafeln sowie anschließend 30 Sekunden Menüpause. Jeder Pointer-/Touch-/Keyboard-/Wheel-Input beendet die Vorschau sofort. MP4-Range-Requests umgehen den Service-Worker-Cache, damit Video-Streaming auf Mobile nicht blockiert. Zusätzlich: neues Drop-Item **NERO TerpBooster** (`assets/img/items/item_pickup-nero.png`) triggert beim Einsammeln einen Giant-Bud-Drop-Burst.
 
 - 1.9.8:8: Mobile-Hilfe/Anleitung gehärtet. Briefing-Panelhöhen werden aus realen Text-Wraps berechnet, die Panels clippen ihren Inhalt, Phone-Portrait nutzt einspaltige Tutorial-Karten mit höherer Zeilenreserve, der Scrollbereich startet unter dem kompletten dreizeiligen Titel, Footer/Safe-Zones sind vergrößert, und mobile Detail-Popups bekommen mehr Höhe für Strategiehinweise. Damit dürfen Texte, Cards, Scrollbereich und Footer in der Hilfe nicht mehr übereinander liegen.
 
@@ -109,7 +109,7 @@ Der Service Worker hält `/assets/*` cache-first in `bcbsdc-assets-assetpack-cor
 
 ### Asset-Kompression
 
-`assets/vfx/vacmag-whirlpool.png` wurde palettenbasiert reduziert:
+`assets/vfx/vfx_vacmag-whirlpool.png` wurde palettenbasiert reduziert:
 
 ```txt
 vorher ca. 1.284 KB

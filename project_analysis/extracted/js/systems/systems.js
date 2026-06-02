@@ -15,19 +15,19 @@
 
   const DEFAULT_ARCADE_BOSS_LEVELS = [13, 23, 31, 43, 53, 61, 71, 83, 97, 101, 113, 117, 123];
   const ARCADE_PARALLAX_ROTATION = [
-    { slot: 1, desktop: "assets/img/backgnd/parallax1.png" },
-    { slot: 2, desktop: "assets/img/backgnd/arcadeparallax3.png" },
-    { slot: 3, desktop: "assets/img/backgnd/parallax5.png" },
-    { slot: 4, desktop: "assets/img/backgnd/parallax10.png", mobile: "assets/img/backgnd/parallax10_9x16.png" },
-    { slot: 5, desktop: "assets/img/backgnd/arcadeparallax2.png" },
-    { slot: 6, desktop: "assets/img/backgnd/parallax4.png" },
-    { slot: 7, desktop: "assets/img/backgnd/parallax6.png" },
-    { slot: 8, desktop: "assets/img/backgnd/parallax7.png" },
-    { slot: 9, desktop: "assets/img/backgnd/parallax8.png" },
-    { slot: 10, desktop: "assets/img/backgnd/parallax12.png", mobile: "assets/img/backgnd/parallax12_9x16.png" },
-    { slot: 11, desktop: "assets/img/backgnd/parallax13.png", mobile: "assets/img/backgnd/parallax13_9x16.png" },
-    { slot: 12, desktop: "assets/img/backgnd/parallax9.png" },
-    { slot: 13, desktop: "assets/img/backgnd/parallax11.png" }
+    { slot: 1, desktop: "assets/img/backgnd/bg_parallax_01.png" },
+    { slot: 2, desktop: "assets/img/backgnd/bg_arcade-parallax_03.png" },
+    { slot: 3, desktop: "assets/img/backgnd/bg_parallax_05.png" },
+    { slot: 4, desktop: "assets/img/backgnd/bg_parallax_10.png", mobile: "assets/img/backgnd/bg_parallax_10-vertical.png" },
+    { slot: 5, desktop: "assets/img/backgnd/bg_arcade-parallax_02.png" },
+    { slot: 6, desktop: "assets/img/backgnd/bg_parallax_04.png" },
+    { slot: 7, desktop: "assets/img/backgnd/bg_parallax_06.png" },
+    { slot: 8, desktop: "assets/img/backgnd/bg_parallax_07.png" },
+    { slot: 9, desktop: "assets/img/backgnd/bg_parallax_08.png" },
+    { slot: 10, desktop: "assets/img/backgnd/bg_parallax_12.png", mobile: "assets/img/backgnd/bg_parallax_12-vertical.png" },
+    { slot: 11, desktop: "assets/img/backgnd/bg_parallax_13.png", mobile: "assets/img/backgnd/bg_parallax_13-vertical.png" },
+    { slot: 12, desktop: "assets/img/backgnd/bg_parallax_09.png" },
+    { slot: 13, desktop: "assets/img/backgnd/bg_parallax_11.png" }
   ];
   const VERIFIED_BADGE_REASON = "run_submit_verified";
 
@@ -253,7 +253,7 @@ function defaultCombatState() {
       const key = beat.key || "heart";
       global.BCBSDCAudio?.ensureLoopingSFX?.(key, shouldLoop, {
         loopKey: "death-warning-heartbeat",
-        src: beat.src || "assets/audio/heart.mp3",
+        src: beat.src || "assets/audio/sfx_heartbeat.mp3",
         volume: Number.isFinite(Number(beat.volume)) ? Number(beat.volume) : 1.0,
         playbackRate: Number.isFinite(Number(beat.playbackRate)) ? Number(beat.playbackRate) : 1.0
       });

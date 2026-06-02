@@ -23,36 +23,36 @@
   const DAILY_UI_VERSION = "v0.12";
   const BUD_SORTER_ENABLED = true;
   const TERP_MATCH_PAIR_COUNT = 8;
-  const TERP_SKIN_LANDSCAPE = "assets/img/minigame/terpmatchskin16x9.png";
-  const TERP_SKIN_PORTRAIT = "assets/img/minigame/terpmatchskin9x16.png";
+  const TERP_SKIN_LANDSCAPE = "assets/img/minigame/minigame_terpmatch-horizontal.png";
+  const TERP_SKIN_PORTRAIT = "assets/img/minigame/minigame_terpmatch-vertical.png";
   const TERP_SKIN_BG = TERP_SKIN_LANDSCAPE;
-  const TERP_CARD_BACK = "assets/img/minigame/terpmatchcard.png";
-  const MINIGAME_BACK_BUTTON = "assets/img/minigame/backbutton.png";
-  const MINIGAME_START_BUTTON = "assets/img/minigame/startbutton.png";
-  const MINIGAME_LOCKED_BUTTON = "assets/img/minigame/lockedbutton.png";
-  const DAILY_SPIN_TITLE = "assets/img/minigame/dailyspin.png";
-  const SPIN_BG_LANDSCAPE = "assets/img/minigame/wheeloff16x9.png";
-  const SPIN_BG_PORTRAIT = "assets/img/minigame/wheeloff9x16.png";
-  const SPIN_WHEEL_SKIN = "assets/img/minigame/wheelofskin16x9.png";
-  const PEST_BG_LANDSCAPE = "assets/img/minigame/pesttrapperskin16x9.png";
-  const PEST_BG_PORTRAIT = "assets/img/minigame/pesttrapperskin9x16.png";
-  const PEST_BUTTONS_LANDSCAPE = "assets/img/minigame/pesttrapperfullskin16x9.png";
-  const PEST_BUTTONS_PORTRAIT = "assets/img/minigame/pesttrapperfullskin9x16.png";
-  const TERP_BUTTONS_LANDSCAPE = "assets/img/minigame/terpmatchfullskin16x9.png";
-  const TERP_BUTTONS_PORTRAIT = "assets/img/minigame/terpmatchfullskin9x16.png";
+  const TERP_CARD_BACK = "assets/img/minigame/minigame_terpmatch-card.png";
+  const MINIGAME_BACK_BUTTON = "assets/img/minigame/minigame_button-back.png";
+  const MINIGAME_START_BUTTON = "assets/img/minigame/minigame_button-start.png";
+  const MINIGAME_LOCKED_BUTTON = "assets/img/minigame/minigame_button-locked.png";
+  const DAILY_SPIN_TITLE = "assets/img/minigame/minigame_daily-spin.png";
+  const SPIN_BG_LANDSCAPE = "assets/img/minigame/minigame_wheel-off-horizontal.png";
+  const SPIN_BG_PORTRAIT = "assets/img/minigame/minigame_wheel-off-vertical.png";
+  const SPIN_WHEEL_SKIN = "assets/img/minigame/minigame_wheel-on-horizontal.png";
+  const PEST_BG_LANDSCAPE = "assets/img/minigame/minigame_pesttrapper-horizontal.png";
+  const PEST_BG_PORTRAIT = "assets/img/minigame/minigame_pesttrapper-vertical.png";
+  const PEST_BUTTONS_LANDSCAPE = "assets/img/minigame/minigame_pesttrapper-full-horizontal.png";
+  const PEST_BUTTONS_PORTRAIT = "assets/img/minigame/minigame_pesttrapper-full-vertical.png";
+  const TERP_BUTTONS_LANDSCAPE = "assets/img/minigame/minigame_terpmatch-full-horizontal.png";
+  const TERP_BUTTONS_PORTRAIT = "assets/img/minigame/minigame_terpmatch-full-vertical.png";
   const PEST_ITEM_SPRITES = [
-    { src: "assets/img/minigame/ptrapitem1.png", label: "Spinnenmilbe", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem2.png", label: "Thripse", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem3.png", label: "Trauermuecke", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem4.png", label: "Weisse Fliege", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem5.png", label: "Schimmel", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem6.png", label: "Ladybug", role: "ally" },
-    { src: "assets/img/minigame/ptrapitem7.png", label: "Crystalbud", role: "bud" },
-    { src: "assets/img/minigame/ptrapitem8.png", label: "Primebud", role: "bud" },
-    { src: "assets/img/minigame/ptrapitem9.png", label: "Bud", role: "bud" },
-    { src: "assets/img/minigame/ptrapitem10.png", label: "Blattlaeuse", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem11.png", label: "Raupe", role: "pest" },
-    { src: "assets/img/minigame/ptrapitem12.png", label: "Kaefer", role: "pest" }
+    { src: "assets/img/minigame/minigame_pest-trap-item_01.png", label: "Spinnenmilbe", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_02.png", label: "Thripse", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_03.png", label: "Trauermuecke", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_04.png", label: "Weisse Fliege", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_05.png", label: "Schimmel", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_06.png", label: "Ladybug", role: "ally" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_07.png", label: "Crystalbud", role: "bud" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_08.png", label: "Primebud", role: "bud" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_09.png", label: "Bud", role: "bud" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_10.png", label: "Blattlaeuse", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_11.png", label: "Raupe", role: "pest" },
+    { src: "assets/img/minigame/minigame_pest-trap-item_12.png", label: "Kaefer", role: "pest" }
   ];
 
 

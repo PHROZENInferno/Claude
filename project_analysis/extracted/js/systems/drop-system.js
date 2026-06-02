@@ -172,7 +172,7 @@ function playMediaSiblingSFX(mediaSrc, volume = 1.0) {
     bubble.style.boxShadow = "none";
 
     const video = document.createElement("video");
-    const videoSrc = String(options.videoSrc || "assets/vid/podtransform.mp4");
+    const videoSrc = String(options.videoSrc || "assets/vid/vid_pod-transform.mp4");
     const transformVideoVolume = Math.max(0, Math.min(1, Number(global.CONFIG?.AUDIO_WEAPON_TRANSFORM_VIDEO_VOLUME ?? global.CONFIG?.AUDIO_CINEMATIC_VIDEO_VOLUME ?? 1)));
     if (global.BCBSDCVideoGuard?.configure) {
       global.BCBSDCVideoGuard.configure(video, { src: videoSrc, muted: false, autoplay: true, preload: "auto" });
@@ -965,7 +965,7 @@ function playMediaSiblingSFX(mediaSrc, volume = 1.0) {
 
     if (type === "uvLaser") {
       const audioCfg = global.CONFIG || global.BCBSDC_CONFIG || {};
-      playRandomArcadeSFX(app, audioCfg.AUDIO_UV_LASER_SFX_POOL || ["assets/audio/timestop1.mp3", "assets/audio/timestop2.mp3"], 0.82);
+      playRandomArcadeSFX(app, audioCfg.AUDIO_UV_LASER_SFX_POOL || ["assets/audio/sfx_time-stop_01.mp3", "assets/audio/sfx_time-stop_02.mp3"], 0.82);
       activateExclusiveBoost(app, "uvLaser", 8);
       global.Systems?.spawnFloatText?.(app, drop.x, drop.y - 24, "UV LASER", "#B026FF", 18);
       app.fx = app.fx || {};
@@ -1064,16 +1064,16 @@ function playMediaSiblingSFX(mediaSrc, volume = 1.0) {
       } else if (shouldPlayBensCinematic) {
         cinematicStarted = playFirstWeaponTransformCinematic(app, {
           onceKey: "firstBensUpgradeCinematicPlayed",
-          videoSrc: "assets/vid/bens.mp4",
-          audioSrc: "assets/audio/bensc.mp3",
+          videoSrc: "assets/vid/vid_weapon-bens.mp4",
+          audioSrc: "assets/audio/sfx_weapon-bens.mp3",
           bubbleSize: "min(68vw, 760px)",
           splashText: "BeNS UPGRADE!"
         }) === true;
       } else if (shouldPlayRealityEraserCinematic) {
         cinematicStarted = playFirstWeaponTransformCinematic(app, {
           onceKey: "firstRealityEraserUpgradeCinematicPlayed",
-          videoSrc: "assets/vid/realityeraser.mp4",
-          audioSrc: "assets/audio/realityeraser.mp3",
+          videoSrc: "assets/vid/vid_reality-eraser.mp4",
+          audioSrc: "assets/audio/sfx_reality-eraser.mp3",
           bubbleSize: "min(68vw, 760px)",
           splashText: "REALITY ERASER!"
         }) === true;

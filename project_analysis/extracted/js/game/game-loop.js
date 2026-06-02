@@ -101,7 +101,7 @@ function updateDeathWarningAudio(app, running, lives) {
     const beat = window.CONFIG?.AUDIO_DEATH_WARNING_HEARTBEAT || window.BCBSDC_CONFIG_SECTIONS?.audio?.AUDIO_DEATH_WARNING_HEARTBEAT || {};
     const volume = Number.isFinite(Number(beat.volume)) ? Number(beat.volume) : 1.0;
     const playbackRate = Number.isFinite(Number(beat.playbackRate)) ? Number(beat.playbackRate) : 1.0;
-    audio.setLoopingSFX("death-warning-heartbeat", beat.src || "assets/audio/heart.mp3", active, { volume, playbackRate });
+    audio.setLoopingSFX("death-warning-heartbeat", beat.src || "assets/audio/sfx_heartbeat.mp3", active, { volume, playbackRate });
     return;
   }
   if (!active) audio?.stopLoopingSFX?.("death-warning-heartbeat");

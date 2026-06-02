@@ -25,20 +25,20 @@
    * Desktop hat mehr horizontale Spielflaeche und vertraeglich mehr Pest-Druck.
    * Mobile bleibt am Anfang lesbarer und bekommt Auto-Combat spaeter.
    */
-  INTRO_BG: "assets/img/backgnd/intro-bg.png",
-  FALLBACK_BG: "assets/img/backgnd/fallback.png",
-  MENU_BG: "assets/img/backgnd/menu-bg.png",
-  MODES_BG: "assets/img/backgnd/modes-bg.png",
-  SCORES_BG: "assets/img/backgnd/scores-bg.png",
-  SETTINGS_BG: "assets/img/backgnd/settings-bg.png",
-  TUTORIAL_BG: "assets/img/backgnd/tutorial-bg.png",
-  SHOP_BG: "assets/img/backgnd/shop-bg.png",
+  INTRO_BG: "assets/img/backgnd/bg_intro.png",
+  FALLBACK_BG: "assets/img/backgnd/bg_fallback.png",
+  MENU_BG: "assets/img/backgnd/bg_menu.png",
+  MODES_BG: "assets/img/backgnd/bg_modes.png",
+  SCORES_BG: "assets/img/backgnd/bg_scores.png",
+  SETTINGS_BG: "assets/img/backgnd/bg_settings.png",
+  TUTORIAL_BG: "assets/img/backgnd/bg_tutorial.png",
+  SHOP_BG: "assets/img/backgnd/bg_shop.png",
 
   /**
    * Overlay über dem Spielbereich.
    * Version-Query erzwingt Cache-Refresh nach Designänderungen.
    */
-  GAME_OVERLAY: "assets/img/backgnd/game-overlay.png",
+  GAME_OVERLAY: "assets/img/backgnd/bg_game-overlay.png",
 
   /**
    * ---------------------------------------------------------------------------

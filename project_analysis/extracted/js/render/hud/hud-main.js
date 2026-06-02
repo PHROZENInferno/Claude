@@ -171,9 +171,11 @@ Renderer.prototype.drawHud = function drawHud(app) {
           rect.h = Number.isFinite(rh) && rh > 0 ? rh * r.h : h;
         } else {
           // Legacy-Fallback für alte x/y/w/h-Debugwerte.
+          // 1.9.8 hotfix-r27: prefer BCBSDCDesignRef over hard-coded 1536x1024.
           const cfg = window.BCBSDC_PROJECT_CONFIG || {};
-          const designW = Math.max(1, Number(cfg.game?.designWidth || cfg.game?.baseWidth || 1536));
-          const designH = Math.max(1, Number(cfg.game?.designHeight || cfg.game?.baseHeight || 1024));
+          const refDesign = window.BCBSDCDesignRef?.HUD_FALLBACK || { w: 2724, h: 1440 };
+          const designW = Math.max(1, Number(cfg.game?.designWidth || cfg.game?.baseWidth || refDesign.w));
+          const designH = Math.max(1, Number(cfg.game?.designHeight || cfg.game?.baseHeight || refDesign.h));
           const sx = r.w / designW;
           const sy = r.h / designH;
           const px = Number(projectRect.x);
@@ -411,7 +413,17 @@ Renderer.prototype.drawHud = function drawHud(app) {
       const logicalH = mobileHud ? Math.max(1, Math.min(fullLogicalH, mobileStaticBottom)) : fullLogicalH;
       // 1.3.84: mobile HUD cache is low-DPR and cropped to the HUD band. A full-screen high-DPR
       // static HUD canvas caused stalls/hangs on weaker phones even when global quality was LOW.
-      const dpr = mobileHud ? 1 : Math.max(0.5, Math.min(4, Number(this.dpr || (this.canvas?.width ? this.canvas.width / logicalW : 1)) || 1));
+      // 1.9.8 hotfix-r27: do NOT pin Mobile DPR=1 anymore. Causes 1-px seams between
+      // HUD overlay and Pixi VFX layer (which uses native devicePixelRatio).
+      // Instead, follow the renderer dpr but cap at 2 on mobile for memory safety;
+      // global.BCBSDC_HUD_DPR_FORCE can override (debug / low-end devices).
+      const nativeDpr = Math.max(0.5, Math.min(4, Number(this.dpr || (this.canvas?.width ? this.canvas.width / logicalW : 1)) || 1));
+      const forcedDpr = Number(global.BCBSDC_HUD_DPR_FORCE);
+      const dpr = Number.isFinite(forcedDpr) && forcedDpr > 0
+        ? Math.max(0.5, Math.min(4, forcedDpr))
+        : mobileHud
+          ? Math.max(1, Math.min(2, nativeDpr))
+          : nativeDpr;
       const realW = Math.max(1, Math.round(logicalW * dpr));
       const realH = Math.max(1, Math.round(logicalH * dpr));
       let staticCanvas;
@@ -715,7 +727,9 @@ Renderer.prototype.drawHud = function drawHud(app) {
 
     app.ui = app.ui || {};
     app.ui.hud = app.ui.hud || {};
-    app.ui.hud.bossHealth = {
+    // 1.9.8 hotfix-r27: reuse existing bossHealth rect instead of reallocating
+    // each frame; saves ~60 obj/s during a boss fight on mobile.
+    const bossHealthRect = app.ui.hud.bossHealth || (app.ui.hud.bossHealth = {
       id: "hud:bossHealth",
       label: "HUD Boss Health",
       kind: "hud-bar",
@@ -723,8 +737,13 @@ Renderer.prototype.drawHud = function drawHud(app) {
       visible: true,
       enabled: true,
       zIndex: 20,
-      x, y, w: barW, h: barH
-    };
+      x: 0, y: 0, w: 0, h: 0
+    });
+    bossHealthRect.visible = true;
+    bossHealthRect.x = x;
+    bossHealthRect.y = y;
+    bossHealthRect.w = barW;
+    bossHealthRect.h = barH;
 
     ctx.save();
     ctx.globalAlpha = 0.96;

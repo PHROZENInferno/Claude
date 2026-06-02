@@ -49,29 +49,29 @@
       stageTransitionLevels: [13, 23, 31, 43, 53, 61, 71, 83, 97, 101, 113, 117, 123],
       stageDifficultyStep: 0.075,
       videos: {
-        2: "assets/vid/level2.mp4",
-        3: "assets/vid/level3.mp4",
-        4: "assets/vid/level4.mp4"
+        2: "assets/vid/vid_level_02.mp4",
+        3: "assets/vid/vid_level_03.mp4",
+        4: "assets/vid/vid_level_04.mp4"
       },
       parallax: {
-        1: "assets/img/backgnd/parallax1.png",
-        2: "assets/img/backgnd/arcadeparallax3.png",
-        3: "assets/img/backgnd/parallax5.png",
-        4: "assets/img/backgnd/parallax10.png",
-        5: "assets/img/backgnd/arcadeparallax2.png",
-        6: "assets/img/backgnd/parallax4.png",
-        7: "assets/img/backgnd/parallax6.png",
-        8: "assets/img/backgnd/parallax7.png",
-        9: "assets/img/backgnd/parallax8.png",
-        10: "assets/img/backgnd/parallax12.png",
-        11: "assets/img/backgnd/parallax13.png",
-        12: "assets/img/backgnd/parallax9.png",
-        13: "assets/img/backgnd/parallax11.png"
+        1: "assets/img/backgnd/bg_parallax_01.png",
+        2: "assets/img/backgnd/bg_arcade-parallax_03.png",
+        3: "assets/img/backgnd/bg_parallax_05.png",
+        4: "assets/img/backgnd/bg_parallax_10.png",
+        5: "assets/img/backgnd/bg_arcade-parallax_02.png",
+        6: "assets/img/backgnd/bg_parallax_04.png",
+        7: "assets/img/backgnd/bg_parallax_06.png",
+        8: "assets/img/backgnd/bg_parallax_07.png",
+        9: "assets/img/backgnd/bg_parallax_08.png",
+        10: "assets/img/backgnd/bg_parallax_12.png",
+        11: "assets/img/backgnd/bg_parallax_13.png",
+        12: "assets/img/backgnd/bg_parallax_09.png",
+        13: "assets/img/backgnd/bg_parallax_11.png"
       },
       parallaxMobile: {
-        4: "assets/img/backgnd/parallax10_9x16.png",
-        10: "assets/img/backgnd/parallax12_9x16.png",
-        11: "assets/img/backgnd/parallax13_9x16.png"
+        4: "assets/img/backgnd/bg_parallax_10-vertical.png",
+        10: "assets/img/backgnd/bg_parallax_12-vertical.png",
+        11: "assets/img/backgnd/bg_parallax_13-vertical.png"
       }
     },
     missions: {

@@ -82,7 +82,7 @@
         { key: "settingsBg", src: menuCandidates },
         { key: "tutorialBg", src: menuCandidates },
         { key: "shopBg", src: menuCandidates },
-        { key: "titleExitSign", src: ["/BCBSDC/assets/img/content/exit.png", "assets/img/content/exit.png", "../assets/img/content/exit.png"] },
+        { key: "titleExitSign", src: ["/BCBSDC/assets/img/content/content_exit.png", "assets/img/content/content_exit.png", "../assets/img/content/content_exit.png"] },
         { key: "campaignMain", src: CONFIG.CAMPAIGN_UI.mainImage },
         { key: "campaignTop", src: CONFIG.CAMPAIGN_UI.splitOverlay?.top },
         { key: "campaignCenter", src: CONFIG.CAMPAIGN_UI.splitOverlay?.center },
@@ -101,25 +101,25 @@
         { key: "campaignChapter4", src: CONFIG.CAMPAIGN_UI.chapters[3].image },
         { key: "campaignChapter5", src: CONFIG.CAMPAIGN_UI.chapters[4].image },
         { key: "campaignChapter6", src: CONFIG.CAMPAIGN_UI.chapters[5].image },
-        { key: "campaignLoadoutSkin16x9", src: ["/BCBSDC/assets/img/content/loadout16x9.png", "assets/img/content/loadout16x9.png", "../assets/img/content/loadout16x9.png"] },
-        { key: "campaignLoadoutSkin9x16", src: ["/BCBSDC/assets/img/content/loadout9x16.png", "assets/img/content/loadout9x16.png", "../assets/img/content/loadout9x16.png"] },
+        { key: "campaignLoadoutSkin16x9", src: ["/BCBSDC/assets/img/content/content_loadout-horizontal.png", "assets/img/content/content_loadout-horizontal.png", "../assets/img/content/content_loadout-horizontal.png"] },
+        { key: "campaignLoadoutSkin9x16", src: ["/BCBSDC/assets/img/content/content_loadout-vertical.png", "assets/img/content/content_loadout-vertical.png", "../assets/img/content/content_loadout-vertical.png"] },
         { key: "gameOverlay", src: CONFIG.GAME_OVERLAY },
-        { key: "hudTopFull", src: "../assets/img/hud/hud_top_full.png" },
-        { key: "hudTopOnly", src: ["assets/img/hud/top_hud_only.png", "../assets/img/hud/top_hud_only.png", "assets/img/hud/hud_top_only.png", "../assets/img/hud/hud_top_only.png"] },
-        { key: "hudFrameLeft", src: "../assets/img/hud/frame_left.png" },
-        { key: "hudFrameRight", src: "../assets/img/hud/frame_right.png" },
-        { key: "hudFrameBottom", src: "../assets/img/hud/frame_bottom.png" },
-        { key: "hudBudsPanel", src: "../assets/img/hud/buds_panel.png" },
-        { key: "hudKilledPanel", src: "../assets/img/hud/killed_panel.png" },
-        { key: "hudLevelPanel", src: "../assets/img/hud/level_panel.png" },
-        { key: "hudZeitPanel", src: "../assets/img/hud/zeit_panel.png" },
-        { key: "hudLebenSchildPanel", src: "../assets/img/hud/leben_schild_panel.png" },
-        { key: "hudWaffePanel", src: "../assets/img/hud/waffe_panel.png" },
-        { key: "hudSpecialPanel", src: "../assets/img/hud/special_panel.png" },
-        { key: "hudDronesLevelBar", src: "../assets/img/hud/drones_level_bar.png" },
-        { key: "hudComboBar", src: "../assets/img/hud/combo_bar.png" },
-        { key: "hudLeftCannon", src: "../assets/img/hud/left_cannon.png" },
-        { key: "hudRightCannon", src: "../assets/img/hud/right_cannon.png" },
+        { key: "hudTopFull", src: "../assets/img/hud/hud_top-full.png" },
+        { key: "hudTopOnly", src: ["assets/img/hud/hud_top-only-alt.png", "../assets/img/hud/hud_top-only-alt.png", "assets/img/hud/hud_top-only.png", "../assets/img/hud/hud_top-only.png"] },
+        { key: "hudFrameLeft", src: "../assets/img/hud/hud_frame-left.png" },
+        { key: "hudFrameRight", src: "../assets/img/hud/hud_frame-right.png" },
+        { key: "hudFrameBottom", src: "../assets/img/hud/hud_frame-bottom.png" },
+        { key: "hudBudsPanel", src: "../assets/img/hud/hud_panel-buds.png" },
+        { key: "hudKilledPanel", src: "../assets/img/hud/hud_panel-killed.png" },
+        { key: "hudLevelPanel", src: "../assets/img/hud/hud_panel-level.png" },
+        { key: "hudZeitPanel", src: "../assets/img/hud/hud_panel-time.png" },
+        { key: "hudLebenSchildPanel", src: "../assets/img/hud/hud_panel-life-shield.png" },
+        { key: "hudWaffePanel", src: "../assets/img/hud/hud_panel-weapon.png" },
+        { key: "hudSpecialPanel", src: "../assets/img/hud/hud_panel-special.png" },
+        { key: "hudDronesLevelBar", src: "../assets/img/hud/hud_bar-drones-level.png" },
+        { key: "hudComboBar", src: "../assets/img/hud/hud_bar-combo.png" },
+        { key: "hudLeftCannon", src: "../assets/img/hud/hud_cannon-left.png" },
+        { key: "hudRightCannon", src: "../assets/img/hud/hud_cannon-right.png" },
         { key: "parallaxBg", src: CONFIG.PARALLAX_BG },
         { key: "parallaxMobilePortraitBg", src: CONFIG.RENDERER?.parallax?.mobilePortrait?.asset || "" },
         { key: "pod0", src: CONFIG.gameplay.podSprites?.pod0 },
@@ -226,13 +226,13 @@
         { key: "itemNeroTerpBooster", src: CONFIG.gameplay.itemSprites.neroTerpBooster },
         { key: "itemBlackBud", src: CONFIG.gameplay.itemSprites.blackBud },
         { key: "itemGlitchDrop", src: CONFIG.gameplay.itemSprites.glitchDrop },
-        { key: "vfxVacMagWhirlpool", src: "assets/vfx/vacmag-whirlpool.png", preloadPhase: "loadingBarCore", domain: "vfx" },
-        { key: "ad1", src: "assets/img/ads/ad1.png", preloadPhase: "menuIdle", domain: "ads" },
-        { key: "ad2", src: "assets/img/ads/ad2.png", preloadPhase: "menuIdle", domain: "ads" },
-        { key: "ad3", src: "assets/img/ads/ad3.png", preloadPhase: "menuIdle", domain: "ads" },
-        { key: "ad4", src: "assets/img/ads/ad4.png", preloadPhase: "menuIdle", domain: "ads" },
-        { key: "ad5", src: "assets/img/ads/ad5.png", preloadPhase: "menuIdle", domain: "ads" },
-        { key: "ad6", src: "assets/img/ads/ad6.png", preloadPhase: "menuIdle", domain: "ads" }
+        { key: "vfxVacMagWhirlpool", src: "assets/vfx/vfx_vacmag-whirlpool.png", preloadPhase: "loadingBarCore", domain: "vfx" },
+        { key: "ad1", src: "assets/img/ads/ad_01.png", preloadPhase: "menuIdle", domain: "ads" },
+        { key: "ad2", src: "assets/img/ads/ad_02.png", preloadPhase: "menuIdle", domain: "ads" },
+        { key: "ad3", src: "assets/img/ads/ad_03.png", preloadPhase: "menuIdle", domain: "ads" },
+        { key: "ad4", src: "assets/img/ads/ad_04.png", preloadPhase: "menuIdle", domain: "ads" },
+        { key: "ad5", src: "assets/img/ads/ad_05.png", preloadPhase: "menuIdle", domain: "ads" },
+        { key: "ad6", src: "assets/img/ads/ad_06.png", preloadPhase: "menuIdle", domain: "ads" }
 
       ]
     }
@@ -385,7 +385,11 @@
 
   function markImmutableImageHints(img) {
     if (!img) return img;
+    // 1.9.8 hotfix-r27: improve image decode pipeline.
+    //   loading="eager" + decoding="async" -> browser decodes off the main thread.
+    //   fetchPriority: low for non-critical assets; callers can override.
     try { img.loading = "eager"; } catch (_) {}
+    try { img.decoding = "async"; } catch (_) {}
     try { img.fetchPriority = "low"; } catch (_) {}
     try { img.crossOrigin = "anonymous"; } catch (_) {}
     return img;
@@ -405,7 +409,13 @@
         img.onerror = () => resolve(false);
         img.src = src;
       });
-      if (ok) return { ok: true, src };
+      if (ok) {
+        // 1.9.8 hotfix-r27: explicit decode after load. Returns once the
+        // image is decoded into GPU memory, preventing the first-paint
+        // jank that happens when the browser decodes lazily on first draw.
+        try { await decodeImage(img); } catch (_) {}
+        return { ok: true, src };
+      }
     }
     return { ok: false, src: list[list.length - 1] || "" };
   }
@@ -446,7 +456,7 @@
      *
      * Erwartetes Format:
      * [
-     *   { key: "player", src: "assets/img/pod/pod-default.png" },
+     *   { key: "player", src: "assets/img/pod/pod_skin-default.png" },
      *   { key: "bug", src: ["primary.png", "fallback.png"] }
      * ]
      *

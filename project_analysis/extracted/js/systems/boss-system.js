@@ -70,7 +70,7 @@ function playBossDefeatFinalVideo(app, bossKey) {
     if (!app?.run || typeof document === "undefined") return false;
     const key = String(bossKey || "").trim();
     if (!key) return false;
-    const sources = { bugBuddy: "assets/vid/bugbuddyfinal.mp4" };
+    const sources = { bugBuddy: "assets/vid/vid_boss-bugbuddy-final.mp4" };
     const src = sources[key];
     if (!src) return false;
 

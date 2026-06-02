@@ -95,7 +95,7 @@
       const cfg = global.CONFIG || global.BCBSDC_CONFIG || {};
       const pool = Array.isArray(cfg.AUDIO_DRONE_SPAWN_SFX_POOL) && cfg.AUDIO_DRONE_SPAWN_SFX_POOL.length
         ? cfg.AUDIO_DRONE_SPAWN_SFX_POOL
-        : ["assets/audio/mech1.mp3", "assets/audio/drone1.mp3", "assets/audio/drone2.mp3"];
+        : ["assets/audio/sfx_mech_01.mp3", "assets/audio/sfx_drone_01.mp3", "assets/audio/sfx_drone_02.mp3"];
       const rng = typeof global.SpawnerSystem?.random === "function" ? global.SpawnerSystem.random(app) : Math.random();
       const idx = Math.max(0, Math.min(pool.length - 1, Math.floor(rng * pool.length)));
       const key = pool[idx] || pool[0];

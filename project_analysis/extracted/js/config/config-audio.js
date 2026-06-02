@@ -46,7 +46,7 @@
     AUDIO_UI_HOVER_COOLDOWN_MS: 45,
     AUDIO_DEATH_WARNING_HEARTBEAT: {
       key: "heart",
-      src: "assets/audio/heart.mp3",
+      src: "assets/audio/sfx_heartbeat.mp3",
       volume: 1.0,
       playbackRate: 1.0
     },
@@ -54,14 +54,14 @@
     AUDIO_LEVEL_INTRO_VIDEO_VOLUME: 1.0,
     AUDIO_WEAPON_TRANSFORM_VIDEO_VOLUME: 1.0,
     AUDIO_WEAPON_TRANSFORM_SIBLING_VOLUME: 1.0,
-    AUDIO_DRONE_SPAWN_SFX_POOL: ["assets/audio/mech1.mp3", "assets/audio/drone1.mp3", "assets/audio/drone2.mp3"],
-    AUDIO_UV_LASER_SFX_POOL: ["assets/audio/timestop1.mp3", "assets/audio/timestop2.mp3"],
+    AUDIO_DRONE_SPAWN_SFX_POOL: ["assets/audio/sfx_mech_01.mp3", "assets/audio/sfx_drone_01.mp3", "assets/audio/sfx_drone_02.mp3"],
+    AUDIO_UV_LASER_SFX_POOL: ["assets/audio/sfx_time-stop_01.mp3", "assets/audio/sfx_time-stop_02.mp3"],
     AUDIO_SFX_SPRITES: {
-      // Set enabled:true after assets/audio/sfx-sprite.mp3 is generated and uploaded.
+      // Set enabled:true after assets/audio/sfx_sprite.mp3 is generated and uploaded.
       // Keeping the manifest disabled avoids one failed sprite fetch before every
       // single-MP3 fallback on builds that do not ship the packed sprite yet.
       enabled: false,
-      src: "assets/audio/sfx-sprite.mp3",
+      src: "assets/audio/sfx_sprite.mp3",
       sprites: {
         click1: { start: 0.00, duration: 0.18 },
         collect2: { start: 0.22, duration: 0.30 },

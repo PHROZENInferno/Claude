@@ -461,7 +461,7 @@
         overlay.dataset.bcIntroVideo = "1";
 
         const video = document.createElement("video");
-        const introPool = ["assets/vid/intro1.mp4", "assets/vid/intro2.mp4"];
+        const introPool = ["assets/vid/vid_intro_01.mp4", "assets/vid/vid_intro_02.mp4"];
         const introSrc = introPool[Math.floor(Math.random() * introPool.length)] || introPool[0];
         if (guard?.configure) {
           guard.configure(video, { src: introSrc, muted: false, autoplay: true, preload: "auto" });
@@ -693,7 +693,7 @@
 
       overlay.style.opacity = "1";
       core.app.timeScale = Math.min(Number(core.app.timeScale || 1), 0.2);
-      await playClip("assets/vid/level1in.mp4", false);
+      await playClip("assets/vid/vid_level_01-in.mp4", false);
       video.style.opacity = "0";
       overlay.style.opacity = "0";
 

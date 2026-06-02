@@ -49,7 +49,7 @@
    * PARALLAX_EDGE_ZOOM:
    * Zusätzlicher Zoom bei Bewegung zum Rand.
    */
-  PARALLAX_BG: "assets/img/backgnd/parallax1.png",
+  PARALLAX_BG: "assets/img/backgnd/bg_parallax_01.png",
   PARALLAX_BOOST: 5,
   PARALLAX_X: 0.05,
   PARALLAX_Y: 0.025,
@@ -230,7 +230,7 @@
       additive: true
     },
     parallax: {
-      asset: "assets/img/backgnd/parallax1.png",
+      asset: "assets/img/backgnd/bg_parallax_01.png",
       fitMode: "cover",
       mobilePortrait: {
         asset: "",

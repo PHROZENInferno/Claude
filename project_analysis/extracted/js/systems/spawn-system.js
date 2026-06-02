@@ -177,10 +177,10 @@ function startBossAtmosphereAudio(app, bossKey, introCfg) {
 }
 
 const BOSS_INTRO_VIDEO_SOURCES = Object.freeze({
-  bugBuddy: "assets/vid/bugbuddy.mp4",
-  shieldBug: "assets/vid/shieldbug.mp4",
-  mechamiteOverlord: "assets/vid/eyeplant.mp4",
-  eyeplant: "assets/vid/eyeplant.mp4"
+  bugBuddy: "assets/vid/vid_boss-bugbuddy.mp4",
+  shieldBug: "assets/vid/vid_shield-bug.mp4",
+  mechamiteOverlord: "assets/vid/vid_eye-plant.mp4",
+  eyeplant: "assets/vid/vid_eye-plant.mp4"
 });
 
 function getBossIntroVideoSrc(bossKey) {
@@ -272,7 +272,7 @@ function primeBossEncounterMedia(app, bossKey) {
 
   if (key === "bugBuddy") {
     app.run.audioPreloadCache = app.run.audioPreloadCache || {};
-    app.run.audioPreloadCache.bugbuddyfinal = audio?.preloadMediaSFX?.("assets/audio/bugbuddyfinal.mp3", {
+    app.run.audioPreloadCache.bugbuddyfinal = audio?.preloadMediaSFX?.("assets/audio/bgm_boss-bugbuddy-final.mp3", {
       cacheKey: "bossIntro:bugbuddyfinal",
       volume: 1.0
     }) || app.run.audioPreloadCache.bugbuddyfinal || null;

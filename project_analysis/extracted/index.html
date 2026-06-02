@@ -13,11 +13,18 @@
   <link rel="manifest" href="manifest.json?v=BCBSDC2-1.9.8">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=BCBSDC2-1.9.8">
   <link rel="icon" href="favicon.ico?v=BCBSDC2-1.9.8" type="image/x-icon">
+  <!-- 1.9.8 hotfix-r27: preload hints for critical first-paint assets. Backend prefix is cache-busted on every release. -->
+  <link rel="preload" as="image" href="assets/img/backgnd/bg_intro.png?v=BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/backgnd/bg_menu.png?v=BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27">
+  <link rel="preload" as="image" href="assets/img/backgnd/bg_fallback.png?v=BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27">
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/broken.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/urban.woff" crossorigin>
+  <link rel="preload" as="font" type="font/woff" href="assets/fonts/sport.woff" crossorigin>
   <title>BudCatcher BudStorm - Drop Control</title>
   <!-- Legacy smoke marker: BCBSDC_CODE_CACHE_VERSION = "BCBSDC2-1.9.8-attract-ads-fullplay-r10" -->
 </head>
 <body>
-  <script>window.BCBSDC_CLIENT_VERSION = "BCBSDC2-1.9.8"; window.BCBSDC_PATCH_VERSION = "1.9.8:25"; window.BCBSDC_CODE_VERSION = "1.9.8:25"; window.BCBSDC_CODE_CACHE_VERSION = "BCBSDC2-1.9.8-version-hall-profile-return-r25"; window.BCBSDC_ASSET_VERSION = "assetpack-core-2026-06-01-r25";</script>
-  <script src="js/boot/loader.js?v=BCBSDC2-1.9.8-version-hall-profile-return-r25"></script>
+  <script>window.BCBSDC_CLIENT_VERSION = "BCBSDC2-1.9.8"; window.BCBSDC_PATCH_VERSION = "1.9.8:27"; window.BCBSDC_CODE_VERSION = "1.9.8:27"; window.BCBSDC_CODE_CACHE_VERSION = "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27"; window.BCBSDC_ASSET_VERSION = "assetpack-core-2026-06-02-r27";</script>
+  <script src="js/boot/loader.js?v=BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27"></script>
 </body>
 </html>

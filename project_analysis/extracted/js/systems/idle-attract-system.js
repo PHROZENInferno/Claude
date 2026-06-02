@@ -101,12 +101,12 @@
     const video = cfg.video || {};
     if (role === "intro") return [pickRandom(video.intro?.clips || [])].filter(Boolean);
     if (role === "action") {
-      return [String(video.action?.src || "assets/vid/actionplay.mp4")]
+      return [String(video.action?.src || "assets/vid/vid_action-play.mp4")]
         .concat(Array.isArray(video.action?.fallbackClips) ? video.action.fallbackClips : [])
         .filter(Boolean);
     }
     if (role === "tutorial") {
-      return [String(video.tutorial?.src || "assets/vid/tutorialplay.mp4")]
+      return [String(video.tutorial?.src || "assets/vid/vid_tutorial-play.mp4")]
         .concat(Array.isArray(video.tutorial?.fallbackClips) ? video.tutorial.fallbackClips : [])
         .filter(Boolean);
     }

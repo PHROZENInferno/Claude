@@ -195,7 +195,7 @@
     "Asset Pack": "Asset Pack",
     "Asset Version": "Asset Version",
     "assets.js": "assets.js",
-    "assets/img/minigame/ptrapitem7.png": "assets/img/minigame/ptrapitem7.png",
+    "assets/img/minigame/minigame_pest-trap-item_07.png": "assets/img/minigame/minigame_pest-trap-item_07.png",
     "ATK Drone": "ATK Drone",
     "ATK DRONE": "ATK DRONE",
     "ATK Drone: Orbitiert nahe am Pod, priorisiert Ziele im Suchradius und unterstützt aktives Clearing. Ideal für mehr Bildschirmdruck, sichere Chains und zusätzlichen DPS in längeren Runs.": "ATK Drone: Orbits close to the pod, prioritizes targets in its search radius and supports active clearing. Ideal for more screen pressure, safe chains and extra DPS in longer runs.",

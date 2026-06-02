@@ -220,8 +220,8 @@
     	  h: cfgStart.h || layoutStart.h || 56
     	};
 
-        const START_REF_W = 2724;
-        const START_REF_H = 1440;
+        const START_REF_W = (global.BCBSDCDesignRef?.MENU?.w) || 2724;
+        const START_REF_H = (global.BCBSDCDesignRef?.MENU?.h) || 1440;
         // Referenzwerte aus dem exportierten Intro-Layout (2724x1440).
         const START_REF_BTN_W = 325;
         const START_REF_BTN_H = 25;

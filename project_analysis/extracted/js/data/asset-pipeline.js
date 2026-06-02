@@ -10,20 +10,20 @@
   const cache = new Map();
 
   const BUILTIN_PIXI_VFX_ASSETS = {
-    "vfx.glowCore": "assets/vfx/glow-core.svg",
-    "vfx.softRing": "assets/vfx/soft-ring.svg",
-    "vfx.impactRing": "assets/vfx/impact-ring.svg",
-    "vfx.shockwaveRing": "assets/vfx/shockwave-ring.svg",
-    "vfx.smokePuff": "assets/vfx/smoke-puff.svg",
-    "vfx.sparkStar": "assets/vfx/spark-star.svg",
-    "vfx.heatWisp": "assets/vfx/heat-wisp.svg",
-    "vfx.electricBolt": "assets/vfx/electric-bolt.svg",
-    "vfx.portalSwirl": "assets/vfx/portal-swirl.svg",
-    "vfx.windStreak": "assets/vfx/wind-streak.svg",
-    "vfx.shieldHex": "assets/vfx/shield-hex.svg",
-    "vfx.bubbleRim": "assets/vfx/bubble-rim.svg",
-    "vfx.vacMagWhirlpool": "assets/vfx/vacmag-whirlpool.png",
-    "vfx.flameCore": "assets/vfx/flame-core.svg"
+    "vfx.glowCore": "assets/vfx/vfx_glow-core.svg",
+    "vfx.softRing": "assets/vfx/vfx_soft-ring.svg",
+    "vfx.impactRing": "assets/vfx/vfx_impact-ring.svg",
+    "vfx.shockwaveRing": "assets/vfx/vfx_shockwave-ring.svg",
+    "vfx.smokePuff": "assets/vfx/vfx_smoke-puff.svg",
+    "vfx.sparkStar": "assets/vfx/vfx_spark-star.svg",
+    "vfx.heatWisp": "assets/vfx/vfx_heat-wisp.svg",
+    "vfx.electricBolt": "assets/vfx/vfx_electric-bolt.svg",
+    "vfx.portalSwirl": "assets/vfx/vfx_portal-swirl.svg",
+    "vfx.windStreak": "assets/vfx/vfx_wind-streak.svg",
+    "vfx.shieldHex": "assets/vfx/vfx_shield-hex.svg",
+    "vfx.bubbleRim": "assets/vfx/vfx_bubble-rim.svg",
+    "vfx.vacMagWhirlpool": "assets/vfx/vfx_vacmag-whirlpool.png",
+    "vfx.flameCore": "assets/vfx/vfx_flame-core.svg"
   };
 
   function normalize(path) {

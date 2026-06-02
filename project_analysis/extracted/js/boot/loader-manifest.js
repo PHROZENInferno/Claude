@@ -11,7 +11,7 @@
   const manifest = {
     version: "1.9.8",
     clientVersion: "BCBSDC2-1.9.8",
-    cacheVersion: "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r26",
+    cacheVersion: "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r27",
     css: [
           "css/base.css",
           "css/mobile.css"
@@ -236,11 +236,14 @@
         id: "renderer",
         required: true,
         scripts: [
+                  "js/render/dirty-tracker.js",
+                  "js/render/offscreen-cache.js",
                   "js/render/pixi-vfx-layer.js",
                   "js/render/gpu-shader-layer.js",
                   "js/render/canvas2d-renderer-adapter.js",
                   "js/render/renderer.js",
                   "js/render/sprite-atlas.js",
+                  "js/render/sprite-atlas-prebuilt.js",
                   "js/render/render-profiler.js",
                   "js/render/canvas-manager.js",
                   "js/render/render-context.js",

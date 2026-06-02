@@ -78,12 +78,12 @@
       objectFit: "contain",
       background: "#020405",
       assets: [
-        { key: "ad1", src: "assets/img/ads/ad1.png" },
-        { key: "ad2", src: "assets/img/ads/ad2.png" },
-        { key: "ad3", src: "assets/img/ads/ad3.png" },
-        { key: "ad4", src: "assets/img/ads/ad4.png" },
-        { key: "ad5", src: "assets/img/ads/ad5.png" },
-        { key: "ad6", src: "assets/img/ads/ad6.png" }
+        { key: "ad1", src: "assets/img/ads/ad_01.png" },
+        { key: "ad2", src: "assets/img/ads/ad_02.png" },
+        { key: "ad3", src: "assets/img/ads/ad_03.png" },
+        { key: "ad4", src: "assets/img/ads/ad_04.png" },
+        { key: "ad5", src: "assets/img/ads/ad_05.png" },
+        { key: "ad6", src: "assets/img/ads/ad_06.png" }
       ]
     },
     highscoreSweep: {

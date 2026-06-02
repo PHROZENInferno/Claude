@@ -62,8 +62,10 @@ Renderer.prototype.drawCampaignBackButton = function drawCampaignBackButton(app)
     const size = this.getLogicalCanvasSize ? this.getLogicalCanvasSize() : { width: canvas.width, height: canvas.height };
     const canvasW = Math.max(1, Number(size.width || canvas.width));
     const canvasH = Math.max(1, Number(size.height || canvas.height));
-    const designW = 2719;
-    const designH = 1045;
+    // 1.9.8 hotfix-r27: pull design reference from BCBSDCDesignRef instead of
+    // hard-coded 2719x1045. Was inconsistent with menu (2724x1440) and HUD (1536x1024).
+    const designW = (window.BCBSDCDesignRef?.CAMPAIGN?.w) || 2724;
+    const designH = (window.BCBSDCDesignRef?.CAMPAIGN?.h) || 1440;
     const isChapter = String(app?.campaignScreen || "main") === "chapter";
     const spec = isChapter
       ? { x: 950, y: 1000, w: 120, h: 20 }

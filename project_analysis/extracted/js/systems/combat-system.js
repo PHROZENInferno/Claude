@@ -301,7 +301,7 @@
     video.defaultMuted = true;
     video.controls = false;
     video.playsInline = true;
-    video.src = "assets/vid/bugbuddydead.mp4";
+    video.src = "assets/vid/vid_boss-bugbuddy-dead.mp4";
     video.style.width = "100%";
     video.style.height = "100%";
     video.style.objectFit = "cover";
@@ -311,7 +311,7 @@
     overlay.appendChild(video);
     document.body.appendChild(overlay);
 
-    const audio = global.BCBSDCAudio?.playMediaFileSFX?.("assets/vid/bugbuddydead.mp3", {
+    const audio = global.BCBSDCAudio?.playMediaFileSFX?.("assets/vid/vid_boss-bugbuddy-dead.mp3", {
       cacheKey: "bossDeath:bugbuddy",
       volume: 0.92
     }) || null;

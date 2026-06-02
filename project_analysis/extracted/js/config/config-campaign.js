@@ -29,17 +29,17 @@
      * Campaign-Hauptscreen nutzt wieder das Single-PNG (campaign.png).
      */
 	disableChapterButton: true,
-    mainImage: "assets/img/backgnd/campaign.png",
+    mainImage: "assets/img/backgnd/bg_campaign.png",
     visibleChapterCount: 6,
     totalMissions: 114,
     missionPerChapter: 23,
     chapters: [
-      { index: 1, key: "chapter1", image: "assets/img/backgnd/chapter1.png", firstMission: 1,   missionCount: 23, levelStart: 1,   label: "CHAPTER I" },
-      { index: 2, key: "chapter2", image: "assets/img/backgnd/chapter2.png", firstMission: 24,  missionCount: 21, levelStart: 24,  label: "CHAPTER II" },
-      { index: 3, key: "chapter3", image: "assets/img/backgnd/chapter3.png", firstMission: 45,  missionCount: 22, levelStart: 45,  label: "CHAPTER III" },
-      { index: 4, key: "chapter4", image: "assets/img/backgnd/chapter4.png", firstMission: 67,  missionCount: 19, levelStart: 67,  label: "CHAPTER IV" },
-      { index: 5, key: "chapter5", image: "assets/img/backgnd/chapter5.png", firstMission: 86,  missionCount: 20, levelStart: 86,  label: "CHAPTER V" },
-      { index: 6, key: "chapter6", image: "assets/img/backgnd/chapter6.png", firstMission: 106, missionCount: 9,  levelStart: 106, label: "CHAPTER VI" }
+      { index: 1, key: "chapter1", image: "assets/img/backgnd/bg_chapter_01.png", firstMission: 1,   missionCount: 23, levelStart: 1,   label: "CHAPTER I" },
+      { index: 2, key: "chapter2", image: "assets/img/backgnd/bg_chapter_02.png", firstMission: 24,  missionCount: 21, levelStart: 24,  label: "CHAPTER II" },
+      { index: 3, key: "chapter3", image: "assets/img/backgnd/bg_chapter_03.png", firstMission: 45,  missionCount: 22, levelStart: 45,  label: "CHAPTER III" },
+      { index: 4, key: "chapter4", image: "assets/img/backgnd/bg_chapter_04.png", firstMission: 67,  missionCount: 19, levelStart: 67,  label: "CHAPTER IV" },
+      { index: 5, key: "chapter5", image: "assets/img/backgnd/bg_chapter_05.png", firstMission: 86,  missionCount: 20, levelStart: 86,  label: "CHAPTER V" },
+      { index: 6, key: "chapter6", image: "assets/img/backgnd/bg_chapter_06.png", firstMission: 106, missionCount: 9,  levelStart: 106, label: "CHAPTER VI" }
     ],
     /**
      * Relative Hotspots auf campaign.png.
@@ -47,12 +47,12 @@
      * auf grün, violett, cyan, orange, pink und rot abgestimmt.
      */
     chapterButtons: [
-      { chapter: 1, key: "green",  image: "assets/img/backgnd/campaign1.png", x: 0.020, y: 0.180, w: 0.158, h: 0.655 },
-      { chapter: 2, key: "violet", image: "assets/img/backgnd/campaign2.png", x: 0.180, y: 0.180, w: 0.160, h: 0.655 },
-      { chapter: 3, key: "cyan",   image: "assets/img/backgnd/campaign3.png", x: 0.341, y: 0.180, w: 0.160, h: 0.655 },
-      { chapter: 4, key: "orange", image: "assets/img/backgnd/campaign4.png", x: 0.502, y: 0.180, w: 0.160, h: 0.655 },
-      { chapter: 5, key: "pink",   image: "assets/img/backgnd/campaign5.png", x: 0.663, y: 0.180, w: 0.150, h: 0.655 },
-      { chapter: 6, key: "red",    image: "assets/img/backgnd/campaign6.png", x: 0.814, y: 0.180, w: 0.164, h: 0.655 }
+      { chapter: 1, key: "green",  image: "assets/img/backgnd/bg_campaign_01.png", x: 0.020, y: 0.180, w: 0.158, h: 0.655 },
+      { chapter: 2, key: "violet", image: "assets/img/backgnd/bg_campaign_02.png", x: 0.180, y: 0.180, w: 0.160, h: 0.655 },
+      { chapter: 3, key: "cyan",   image: "assets/img/backgnd/bg_campaign_03.png", x: 0.341, y: 0.180, w: 0.160, h: 0.655 },
+      { chapter: 4, key: "orange", image: "assets/img/backgnd/bg_campaign_04.png", x: 0.502, y: 0.180, w: 0.160, h: 0.655 },
+      { chapter: 5, key: "pink",   image: "assets/img/backgnd/bg_campaign_05.png", x: 0.663, y: 0.180, w: 0.150, h: 0.655 },
+      { chapter: 6, key: "red",    image: "assets/img/backgnd/bg_campaign_06.png", x: 0.814, y: 0.180, w: 0.164, h: 0.655 }
     ],
     /**
      * HUD / Informations-Panels innerhalb der Chapter-Grafiken.

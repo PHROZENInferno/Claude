@@ -10,28 +10,29 @@
     APP_ID: "bcbsdc-drop-control",
     NAME: "BudCatcher BudStorm - Drop Control",
     VERSION: "1.9.8",
-    PATCH_VERSION: "1.9.8:26",
+    PATCH_VERSION: "1.9.8:27",
     // Legacy smoke markers retained as comments: PATCH_VERSION: "1.9.8:10"; CODE_CACHE_VERSION: "BCBSDC2-1.9.8-attract-ads-fullplay-r10"; BUILD_CHANNEL: "attract-ads-fullplay-audit";
     // Legacy smoke markers retained as comments: PATCH_VERSION: "1.9.8:11"; CODE_CACHE_VERSION: "BCBSDC2-1.9.8-pi-gameplay-perf-r11"; BUILD_CHANNEL: "pi-gameplay-performance-audit";
     // Legacy smoke markers retained as comments: PATCH_VERSION: "1.9.8:12"; CODE_CACHE_VERSION: "BCBSDC2-1.9.8-level-transition-spawn-reset-r12"; BUILD_CHANNEL: "level-transition-spawn-reset-audit";
     // Legacy smoke marker: PATCH_VERSION: "1.9.8:25"; CODE_CACHE_VERSION: "BCBSDC2-1.9.8-version-hall-profile-return-r25"; BUILD_CHANNEL: "version-hall-profile-return-hotfix";
-    RELEASE_STAGE: "r26",
-    SOURCE_VERSION: "1.9.8:26",
+    // Legacy smoke marker: PATCH_VERSION: "1.9.8:26"; CODE_CACHE_VERSION: "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r26"; BUILD_CHANNEL: "overlay-anticheat-lazyi18n-hotfix";
+    RELEASE_STAGE: "r27",
+    SOURCE_VERSION: "1.9.8:27",
     // Legacy smoke marker: PREVIOUS_VERSION: "1.9.7"; SOURCE_VERSION: "1.9.7";
-    PREVIOUS_VERSION: "1.9.8:25",
+    PREVIOUS_VERSION: "1.9.8:26",
     CLIENT_VERSION: "BCBSDC2-1.9.8",
-    CODE_CACHE_VERSION: "BCBSDC2-1.9.8-overlay-anticheat-lazyi18n-r26",
+    CODE_CACHE_VERSION: "BCBSDC2-1.9.8-asset-rename-gfx-optim-r27",
     CANVAS_RUNTIME: "BCBSDC2",
     BUILD_DATE: "2026-06-02",
-    BUILD_ISO: "2026-06-02T00:00:00+02:00",
-    BUILD_CHANNEL: "overlay-anticheat-lazyi18n-hotfix",
-    BUILD_HASH: "bcbsdc-1.9.8-overlay-anticheat-lazyi18n-r26",
-    LEGACY_BUILD_HASH: "bcbsdc-1.9.8-version-hall-profile-return-r25",
-    PATCH_BASE_HASH: "bcbsdc-1.9.8-overlay-anticheat-lazyi18n-r26",
-    GIT_COMMIT: "zip-source-overlay-anticheat-lazyi18n-19826",
-    GIT_HASH: "zip-source-overlay-anticheat-lazyi18n-19826",
-    ASSET_PACK_VERSION: "assetpack-core-2026-06-01-r25",
-    AUDIO_PACK_VERSION: "assetpack-audio-2026-06-01-r25"
+    BUILD_ISO: "2026-06-02T12:00:00+02:00",
+    BUILD_CHANNEL: "asset-rename-gfx-optim",
+    BUILD_HASH: "bcbsdc-1.9.8-asset-rename-gfx-optim-r27",
+    LEGACY_BUILD_HASH: "bcbsdc-1.9.8-overlay-anticheat-lazyi18n-r26",
+    PATCH_BASE_HASH: "bcbsdc-1.9.8-asset-rename-gfx-optim-r27",
+    GIT_COMMIT: "zip-source-asset-rename-gfx-optim-19827",
+    GIT_HASH: "zip-source-asset-rename-gfx-optim-19827",
+    ASSET_PACK_VERSION: "assetpack-core-2026-06-02-r27",
+    AUDIO_PACK_VERSION: "assetpack-audio-2026-06-02-r27"
   });
 
   global.BCBSDC_BUILD_MARKER = marker;
